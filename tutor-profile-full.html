@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutor Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #eaf3fb;
+    min-height: 100vh;
+    background-image: repeating-linear-gradient(
+      120deg,
+      transparent,
+      transparent 28px,
+      rgba(255,255,255,0.35) 28px,
+      rgba(255,255,255,0.35) 30px
+    );
+  }
+
+  /* ── Nav Bar ── */
+  .nav-bar {
+    background: linear-gradient(90deg, #1a8fe3, #0d6fc4);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 54px;
+    box-shadow: 0 2px 12px rgba(13,111,196,0.25);
+    overflow-x: auto;
+  }
+
+  .nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.82);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s;
+    border: none;
+    background: none;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .nav-tab:hover {
+    background: rgba(255,255,255,0.15);
+    color: white;
+  }
+
+  .nav-tab.active {
+    background: white;
+    color: #0d6fc4;
+    font-weight: 600;
+  }
+
+  .nav-tab svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ── Page Content ── */
+  .page-content {
+    max-width: 1380px;
+    margin: 24px auto;
+    padding: 0 24px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── Section Card ── */
+  .section-card {
+    background: #f0f6fc;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .section-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+
+  .edit-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #1a8fe3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s;
+  }
+
+  .edit-btn:hover { background: #0d6fc4; }
+
+  /* ── Form Grid ── */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .form-field {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid #d8e8f5;
+  }
+
+  .form-field:nth-child(even) {
+    padding-left: 20px;
+    border-left: 1px solid #d8e8f5;
+  }
+
+  .form-field label {
+    display: block;
+    font-size: 0.78rem;
+    color: #5a7a9a;
+    margin-bottom: 5px;
+    font-weight: 400;
+  }
+
+  .form-field label .req { color: #e05a3a; margin-left: 2px; }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid #b8d4ea;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    color: #1a1a2e;
+    padding: 4px 0;
+    outline: none;
+    transition: border-color 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-bottom-color: #1a8fe3;
+  }
+
+  .form-field textarea {
+    resize: vertical;
+    min-height: 60px;
+  }
+
+  .full-width {
+    grid-column: 1 / -1;
+    border-left: none !important;
+    padding-left: 0 !important;
+  }
+
+  /* ── Avatar ── */
+  .avatar-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #64b5f6, #1a8fe3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(26,143,227,0.3);
+  }
+
+  .avatar svg { color: white; }
+
+  .avatar-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    font-size: 0.7rem;
+    color: #1a8fe3;
+  }
+
+  /* ── CIP Upload Cards ── */
+  .upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .upload-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #d8e8f5;
+  }
+
+  .upload-card h3 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #1a1a2e;
+  }
+
+  .upload-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px dashed #90caf9;
+    transition: all 0.15s;
+  }
+
+  .upload-icon:hover {
+    background: linear-gradient(135deg, #bbdefb, #90caf9);
+    border-color: #1a8fe3;
+  }
+
+  .upload-icon svg { color: #1a8fe3; }
+
+  /* ══════════════════════════════════════
+     TEACHING EXPERIENCE TAB
+  ══════════════════════════════════════ */
+
+  .te-container {
+    background: #f0f6fc;
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+
+  .te-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .te-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+
+  .subject-block {
+    background: white;
+    border: 1px solid #d8e8f5;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .subject-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .subject-num {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #1a8fe3;
+    background: #e3f2fd;
+    padding: 3px 10px;
+    border-radius: 10px;
+  }
+
+  .remove-subject {
+    background: none;
+    border: 1px solid #d8e8f5;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    color: #8aacca;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+
+  .remove-subject:hover {
+    border-color: #e05a3a;
+    color: #e05a3a;
+    background: #fdf0ec;
+  }
+
+  /* toggle */
+  .te-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eaf3fb;
+    margin-bottom: 16px;
+  }
+
+  .te-toggle-row label.te-label {
+    font-size: 0.875rem;
+    color: #1a1a2e;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .toggle {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .toggle input { opacity: 0; width: 0; height: 0; }
+
+  .toggle-track {
+    position: absolute;
+    inset: 0;
+    background: #c8dcea;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .toggle-track:before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .toggle input:checked + .toggle-track { background: #1a8fe3; }
+  .toggle input:checked + .toggle-track:before { transform: translateX(18px); }
+
+  /* te fields */
+  .te-field {
+    margin-bottom: 14px;
+  }
+
+  .te-field label {
+    display: block;
+    font-size: 0.78rem;
+    color: #5a7a9a;
+    margin-bottom: 5px;
+  }
+
+  .te-field .optional {
+    font-weight: 300;
+    color: #8aacca;
+    font-size: 0.72rem;
+    margin-left: 3px;
+  }
+
+  .te-field select,
+  .te-field input[type="number"] {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid #b8d4ea;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    color: #1a1a2e;
+    padding: 4px 0;
+    outline: none;
+    transition: border-color 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  .te-field select:focus,
+  .te-field input:focus {
+    border-bottom-color: #1a8fe3;
+  }
+
+  .te-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* conditional */
+  .te-conditional {
+    display: none;
+    animation: teFade 0.2s ease;
+  }
+
+  .te-conditional.visible { display: block; }
+
+  @keyframes teFade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* badges */
+  .te-badge {
+    border-radius: 7px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    display: none;
+  }
+
+  .te-badge.visible { display: block; }
+
+  .te-badge.success {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+  }
+
+  .te-badge.warning {
+    background: #fdf3ec;
+    border: 1px solid #f0c4a8;
+  }
+
+  .te-badge-label {
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .te-badge.success .te-badge-label { color: #2e7d32; }
+  .te-badge.warning .te-badge-label { color: #c05a20; }
+
+  .te-badge p {
+    font-size: 0.825rem;
+    color: #1a1a2e;
+  }
+
+  .te-badge p em {
+    font-style: normal;
+    font-weight: 600;
+    color: #1a7a32;
+  }
+
+  .te-upload-note {
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    color: #0d6fc4;
+    margin-top: 12px;
+  }
+
+  .te-section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8aacca;
+    margin: 18px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #d8e8f5;
+  }
+
+  /* add subject */
+  .add-subject-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 1.5px dashed #b8d4ea;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.825rem;
+    color: #5a7a9a;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.15s;
+    margin-top: 4px;
+  }
+
+  .add-subject-btn:hover {
+    border-color: #1a8fe3;
+    color: #1a8fe3;
+    background: #e3f2fd;
+  }
+
+  /* ── Country background iconography ── */
+  .subject-block {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .usa-state-block {
+    background: #f7fbff;
+    border: 1px solid #d8e8f5;
+    border-radius: 7px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+
+  .usa-state-block .state-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .usa-state-block .state-header select {
+    flex: 1;
+    border: none;
+    border-bottom: 1.5px solid #b8d4ea;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    color: #1a1a2e;
+    padding: 4px 0;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    margin-right: 10px;
+  }
+
+  .usa-state-block .state-header select:focus { border-bottom-color: #1a8fe3; }
+
+  .usa-state-curricula { margin-top: 10px; }
+
+
+  .board-row {
+    background: #f7fbff;
+    border: 1px solid #d8e8f5;
+    border-radius: 7px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: grid;
+    grid-template-columns: 1fr 120px 26px;
+    gap: 12px;
+    align-items: end;
+  }
+
+  .board-row .board-field label {
+    display: block;
+    font-size: 0.72rem;
+    color: #5a7a9a;
+    margin-bottom: 4px;
+  }
+
+  .board-row .board-field select,
+  .board-row .board-field input {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid #b8d4ea;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: #1a1a2e;
+    padding: 3px 0;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .board-row .board-field select:focus,
+  .board-row .board-field input:focus { border-bottom-color: #1a8fe3; }
+
+  .board-badge {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    border-radius: 5px;
+    padding: 5px 9px;
+    font-size: 0.72rem;
+    color: #2e7d32;
+    margin-top: 6px;
+    display: none;
+  }
+
+  .board-badge.visible { display: block; }
+  .board-badge em { font-style: normal; font-weight: 600; }
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1px dashed #90caf9;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: #1a8fe3;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.15s;
+  }
+
+  .te-add-board-btn:hover {
+    background: #e3f2fd;
+    border-color: #1a8fe3;
+  }
+
+  .state-board-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .state-board-row select {
+    flex: 1;
+    border: none;
+    border-bottom: 1.5px solid #b8d4ea;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    color: #1a1a2e;
+    padding: 4px 0;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  .state-board-row select:focus { border-bottom-color: #1a8fe3; }
+
+  .remove-board {
+    background: none;
+    border: 1px solid #d8e8f5;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    color: #8aacca;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+
+  .remove-board:hover { border-color: #e05a3a; color: #e05a3a; background: #fdf0ec; }
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+
+  .save-btn {
+    background: #1a8fe3;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .save-btn:hover { background: #0d6fc4; }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-field:nth-child(even) { padding-left: 0; border-left: none; }
+    .te-two-col { grid-template-columns: 1fr; }
+    .upload-grid { grid-template-columns: 1fr; }
+    .nav-bar { gap: 2px; }
+    .nav-tab { padding: 7px 10px; font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav Bar -->
+<div class="nav-bar">
+  <button class="nav-tab active" onclick="switchTab('personal', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    Personal Information
+  </button>
+  <button class="nav-tab" onclick="switchTab('teaching', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    Teaching Experience
+  </button>
+  <button class="nav-tab" onclick="switchTab('bank', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg>
+    Bank Details
+  </button>
+  <button class="nav-tab" onclick="switchTab('price', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    Update Tutoring Price
+  </button>
+  <button class="nav-tab" onclick="switchTab('teaching-list', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+    Tutor Teaching List
+  </button>
+  <button class="nav-tab" onclick="switchTab('cip', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+    CIP Details
+  </button>
+</div>
+
+<div class="page-content">
+
+  <!-- ── Personal Information ── -->
+  <div class="tab-panel active" id="panel-personal">
+    <div class="section-card">
+      <div class="section-header">
+        <h2>Personal Information</h2>
+        <button class="edit-btn">✎ Edit</button>
+      </div>
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <div class="avatar-badge">✎</div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Full Name</label>
+          <input type="text" placeholder="e.g. John Smith">
+        </div>
+        <div class="form-field">
+          <label>Phone Number</label>
+          <input type="text" placeholder="e.g. 2345678901">
+        </div>
+        <div class="form-field">
+          <label>Email ID</label>
+          <input type="text" placeholder="e.g. john@example.com">
+        </div>
+        <div class="form-field">
+          <label>Date of Birth</label>
+          <input type="text" placeholder="mm/dd/yyyy">
+        </div>
+        <div class="form-field">
+          <label>Gender</label>
+          <select><option value="">Select</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select>
+        </div>
+        <div class="form-field">
+          <label>Address Line 1 — Street address, apartment, building</label>
+          <input type="text" placeholder="Street address, apartment, building">
+        </div>
+        <div class="form-field">
+          <label>Address Line 2 — Area / locality</label>
+          <input type="text" placeholder="Area / locality">
+        </div>
+        <div class="form-field">
+          <label>Country</label>
+          <select id="pi-country" onchange="updatePIState()">
+            <option value="">Select Country</option>
+            <option value="US">United States</option>
+            <option value="IN">India</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>State</label>
+          <select id="pi-state"><option value="">— Select State —</option></select>
+        </div>
+        <div class="form-field">
+          <label>City</label>
+          <select id="pi-city"><option value="">— Select City —</option></select>
+        </div>
+        <div class="form-field">
+          <label>Zip Code</label>
+          <input type="text" placeholder="Enter zip code">
+        </div>
+        <div class="form-field">
+          <label>Qualification</label>
+          <input type="text" placeholder="e.g. M.Sc. Physics">
+        </div>
+        <div class="form-field">
+          <label>Specialization</label>
+          <input type="text" placeholder="e.g. Astrophysics">
+        </div>
+        <div class="form-field">
+          <label>Experience in years</label>
+          <input type="number" placeholder="e.g. 3" min="0">
+        </div>
+        <div class="form-field">
+          <label>Tutoring location</label>
+          <input type="text" placeholder="Online / City name">
+        </div>
+        <div class="form-field">
+          <label>Instructor Language</label>
+          <input type="text" placeholder="e.g. English, Hindi">
+        </div>
+        <div class="form-field full-width">
+          <label>About the Tutor</label>
+          <textarea placeholder="Introduce yourself — your background, teaching style, why you tutor, and what students can expect. This is what students see, so make it count."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Teaching Experience ── -->
+  <div class="tab-panel" id="panel-teaching">
+    <div class="te-container">
+      <div class="te-header">
+        <h2>Teaching Experience</h2>
+        <button class="edit-btn">✎ Edit</button>
+      </div>
+
+      <div id="te-subjects"></div>
+
+      <button class="add-subject-btn" onclick="teAddSubject()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+        Add another subject
+      </button>
+
+      <div class="save-row">
+        <button class="save-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Bank Details ── -->
+  <div class="tab-panel" id="panel-bank">
+    <div class="section-card">
+      <div class="section-header">
+        <h2>Bank Details</h2>
+        <button class="edit-btn">✎ Edit</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Account Holder</label>
+          <input type="text">
+        </div>
+        <div class="form-field">
+          <label>Account Number</label>
+          <input type="text">
+        </div>
+        <div class="form-field">
+          <label>Bank Name</label>
+          <input type="text">
+        </div>
+        <div class="form-field">
+          <label>Bank Address</label>
+          <input type="text">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Update Tutoring Price ── -->
+  <div class="tab-panel" id="panel-price">
+    <div class="section-card">
+      <div class="section-header">
+        <h2>Updated Tutoring Price</h2>
+        <button class="edit-btn">✎ Edit</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Session Price One To One <span style="color:#e05a3a">*</span></label>
+          <input type="text" placeholder="$ e.g. $40/hr — your call">
+        </div>
+        <div class="form-field">
+          <label>Session Price Group <span style="color:#e05a3a">*</span></label>
+          <input type="text" placeholder="$ e.g. $12/hr/each — your call">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Tutor Teaching List ── -->
+  <div class="tab-panel" id="panel-teaching-list">
+    <div class="section-card">
+      <div class="section-header">
+        <h2>Tutor Teaching List</h2>
+        <button class="edit-btn">✎ Edit</button>
+      </div>
+      <p style="color:#8aacca; font-size:0.875rem; padding: 20px 0;">No teaching entries yet. Add subjects via the Teaching Experience tab.</p>
+    </div>
+  </div>
+
+  <!-- ── CIP Details ── -->
+  <div class="tab-panel" id="panel-cip">
+    <div class="section-card">
+      <div class="section-header">
+        <h2>CIP (Customer Identification Program)</h2>
+        <button class="edit-btn">✎ Edit</button>
+      </div>
+      <div class="upload-grid">
+        <div class="upload-card">
+          <h3>Upload educational document image</h3>
+          <div class="upload-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+        </div>
+        <div class="upload-card">
+          <h3>Upload certificate image</h3>
+          <div class="upload-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+        </div>
+        <div class="upload-card">
+          <h3>Upload any valid Govt ID proof</h3>
+          <div class="upload-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── Tab switching ──────────────────────────────────
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'))
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'))
+  document.getElementById('panel-' + name).classList.add('active')
+  btn.classList.add('active')
+}
+
+// ── Personal Info state/city ───────────────────────
+const PI_STATES = {
+  US: ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"],
+  IN: ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Delhi","Jammu & Kashmir"]
+}
+
+function updatePIState() {
+  const country = document.getElementById('pi-country').value
+  const stateSel = document.getElementById('pi-state')
+  stateSel.innerHTML = '<option value="">— Select State —</option>'
+  if (PI_STATES[country]) {
+    PI_STATES[country].forEach(s => {
+      const o = document.createElement('option'); o.value = s; o.textContent = s; stateSel.appendChild(o)
+    })
+  }
+}
+
+// ── Teaching Experience ───────────────────────────
+
+// USA: state → { ccss, stateStandard }
+// ccss: true  → show Common Core group
+// stateStandard: name of the state's own framework (always shown)
+// overlayPrograms: always available in every state (IB, Cambridge, AP etc.)
+
+
+const USA_STATE_STANDARDS = {
+  "Alabama":        { standard: "Alabama CCRS (College & Career Ready Standards)", ccss: true },
+  "Alaska":         { standard: "Alaska Content Standards", ccss: false },
+  "Arizona":        { standard: "Arizona Academic Standards", ccss: false },
+  "Arkansas":       { standard: "Arkansas Academic Standards", ccss: true },
+  "California":     { standard: "California State Standards (CA Common Core)", ccss: true },
+  "Colorado":       { standard: "Colorado Academic Standards (CAS)", ccss: true },
+  "Connecticut":    { standard: "CT Core Standards", ccss: true },
+  "Delaware":       { standard: "Delaware Learning Standards", ccss: true },
+  "Florida":        { standard: "Florida B.E.S.T. Standards", ccss: false },
+  "Georgia":        { standard: "Georgia Standards of Excellence (GSE)", ccss: false },
+  "Hawaii":         { standard: "Hawaii Common Core Standards", ccss: true },
+  "Idaho":          { standard: "Idaho Content Standards", ccss: false },
+  "Illinois":       { standard: "Illinois Learning Standards", ccss: true },
+  "Indiana":        { standard: "Indiana Academic Standards", ccss: false },
+  "Iowa":           { standard: "Iowa Core Standards", ccss: true },
+  "Kansas":         { standard: "Kansas Standards (KSDE)", ccss: true },
+  "Kentucky":       { standard: "Kentucky Academic Standards (KAS)", ccss: true },
+  "Louisiana":      { standard: "Louisiana Student Standards", ccss: true },
+  "Maine":          { standard: "Maine Learning Results", ccss: true },
+  "Maryland":       { standard: "Maryland College & Career Ready Standards", ccss: true },
+  "Massachusetts":  { standard: "Massachusetts Curriculum Frameworks", ccss: true },
+  "Michigan":       { standard: "Michigan Academic Standards", ccss: true },
+  "Minnesota":      { standard: "Minnesota Academic Standards", ccss: false },
+  "Mississippi":    { standard: "Mississippi College & Career Ready Standards", ccss: true },
+  "Missouri":       { standard: "Missouri Learning Standards", ccss: true },
+  "Montana":        { standard: "Montana Common Core Standards", ccss: true },
+  "Nebraska":       { standard: "Nebraska Academic Standards", ccss: false },
+  "Nevada":         { standard: "Nevada Academic Content Standards", ccss: true },
+  "New Hampshire":  { standard: "NH College & Career Ready Standards", ccss: true },
+  "New Jersey":     { standard: "NJ Student Learning Standards", ccss: true },
+  "New Mexico":     { standard: "NM Common Core / STEMready", ccss: true },
+  "New York":       { standard: "NY Next Generation Learning Standards", ccss: true },
+  "North Carolina": { standard: "NC Standard Course of Study", ccss: true },
+  "North Dakota":   { standard: "ND Academic Content Standards", ccss: true },
+  "Ohio":           { standard: "Ohio Learning Standards", ccss: true },
+  "Oklahoma":       { standard: "Oklahoma Academic Standards", ccss: false },
+  "Oregon":         { standard: "Oregon Academic Content Standards", ccss: true },
+  "Pennsylvania":   { standard: "Pennsylvania Core Standards", ccss: true },
+  "Rhode Island":   { standard: "RI Core Standards", ccss: true },
+  "South Carolina": { standard: "SC College & Career Ready Standards", ccss: true },
+  "South Dakota":   { standard: "SD Content Standards", ccss: true },
+  "Tennessee":      { standard: "Tennessee Academic Standards", ccss: true },
+  "Texas":          { standard: "TEKS (Texas Essential Knowledge & Skills)", ccss: false },
+  "Utah":           { standard: "Utah Core Standards", ccss: true },
+  "Vermont":        { standard: "Vermont Education Quality Standards", ccss: true },
+  "Virginia":       { standard: "Virginia SOL (Standards of Learning)", ccss: false },
+  "Washington":     { standard: "Washington State Learning Standards", ccss: true },
+  "West Virginia":  { standard: "WV College & Career Ready Standards", ccss: true },
+  "Wisconsin":      { standard: "Wisconsin Academic Standards", ccss: true },
+  "Wyoming":        { standard: "Wyoming Content & Performance Standards", ccss: false },
+}
+
+const TE_DATA = {
+  USA: {
+    states: ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"],
+  },
+  India: {
+    nationalCurricula: [
+      "CBSE — Central Board of Secondary Education",
+      "CISCE / ICSE (Grade X)",
+      "CISCE / ISC (Grade XII)",
+      "NIOS — National Institute of Open Schooling",
+      "IB PYP / MYP / DP",
+      "Cambridge IGCSE / O Level",
+      "Cambridge AS & A Level",
+    ],
+    stateBoards: [
+      "Andhra Pradesh — BSEAP / APSCERT",
+      "Arunachal Pradesh — CBSE-affiliated",
+      "Assam — SEBA (Cl X) / AHSEC (Cl XII)",
+      "Bihar — BSEB",
+      "Chhattisgarh — CGBSE",
+      "Goa — GBSHSE",
+      "Gujarat — GSEB",
+      "Haryana — HBSE",
+      "Himachal Pradesh — HPBOSE",
+      "Jharkhand — JAC",
+      "Karnataka — KSEEB (Cl X) / PUE (Cl XI–XII)",
+      "Kerala — DHSE / SCERT",
+      "Madhya Pradesh — MPBSE",
+      "Maharashtra — MSBSHSE",
+      "Manipur — BSEM (Cl X) / COHSEM (Cl XII)",
+      "Meghalaya — MBOSE",
+      "Mizoram — MBSE",
+      "Nagaland — NBSE",
+      "Odisha — BSE (Cl X) / CHSE (Cl XII)",
+      "Punjab — PSEB",
+      "Rajasthan — RBSE / BSER",
+      "Sikkim — SBSE",
+      "Tamil Nadu — TNBSE / DGE",
+      "Telangana — BSETS / TSBIE",
+      "Tripura — TBSE",
+      "Uttar Pradesh — UPMSP",
+      "Uttarakhand — UBSE",
+      "West Bengal — WBBSE (Cl X) / WBCHSE (Cl XII)",
+      "Delhi (NCT) — CBSE-dominant",
+      "Jammu & Kashmir — JKBOSE",
+      "Ladakh — CBSE (UT)",
+      "Puducherry — DHSE",
+    ]
+  }
+}
+
+const SUBJECTS = ["Mathematics","Physics","Chemistry","Biology","Computer Science","English","History","Geography","Economics","Psychology","Sociology","Art","Music","Physical Education","Other"]
+
+let teCount = 0
+
+function teAddSubject() {
+  teCount++
+  const id = `te${teCount}`
+  const container = document.getElementById('te-subjects')
+  const div = document.createElement('div')
+  div.className = 'subject-block'
+  div.id = id
+  div.innerHTML = buildTE(id, teCount)
+  container.appendChild(div)
+  teUpdateNumbers()
+}
+
+function buildTE(id, num) {
+  const subjectOpts = SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('')
+  const countryOpts = Object.keys(TE_DATA).map(c => `<option value="${c}">${c}</option>`).join('')
+  return `
+    <div class="subject-block-header">
+    <div class="country-bg" id="${id}-bg"></div>
+
+    <div class="te-field">
+      <label>Subject</label>
+      <select>
+        <option value="">Select subject…</option>
+        ${subjectOpts}
+      </select>
+    </div>
+
+    <div class="te-toggle-row">
+      <label class="toggle">
+        <input type="checkbox" id="${id}-school" onchange="teToggleSchool('${id}')">
+        <span class="toggle-track"></span>
+      </label>
+      <label class="te-label" for="${id}-school">I have experience teaching this at a school</label>
+    </div>
+
+    <div class="te-conditional" id="${id}-school-body">
+
+      <div class="te-field">
+        <label>Country</label>
+        <select id="${id}-country" onchange="teHandleCountry('${id}')">
+          <option value="">Select country…</option>
+          ${countryOpts}
+        </select>
+      </div>
+
+      <!-- USA: state → primary curriculum + AP toggle + certification -->
+      <div class="te-conditional" id="${id}-usa-section">
+        <div id="${id}-usa-states"></div>
+        <button type="button" class="te-add-board-btn" onclick="teAddUSAState('${id}')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Add state
+        </button>
+
+        <!-- AP toggle -->
+        <div class="te-toggle-row" style="margin-top:14px">
+          <label class="toggle">
+            <input type="checkbox" id="${id}-ap-toggle" onchange="teToggleAP('${id}')">
+            <span class="toggle-track"></span>
+          </label>
+          <label class="te-label" for="${id}-ap-toggle">I also taught AP (Advanced Placement) courses</label>
+        </div>
+        <div class="te-conditional" id="${id}-ap-body">
+          <div id="${id}-ap-courses"></div>
+          <button type="button" class="te-add-board-btn" onclick="teAddAPCourse('${id}')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add AP course
+          </button>
+        </div>
+
+        <!-- Certification -->
+        <div style="margin-top:18px; padding-top:14px; border-top:1px solid #e0edf7">
+          <div class="te-toggle-row">
+            <label class="toggle">
+              <input type="checkbox" id="${id}-cert-toggle" onchange="teToggleCert('${id}')">
+              <span class="toggle-track"></span>
+            </label>
+            <label class="te-label" for="${id}-cert-toggle">I am certified to teach in the US</label>
+          </div>
+          <div class="te-conditional" id="${id}-cert-body">
+            <div id="${id}-cert-rows"></div>
+            <button type="button" class="te-add-board-btn" onclick="teAddCertRow('${id}')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              Add certification
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- India: national curriculum + state boards -->
+      <div class="te-conditional" id="${id}-india-section">
+
+        <div class="te-toggle-row">
+          <label class="toggle">
+            <input type="checkbox" id="${id}-national" onchange="teHandleNational('${id}')">
+            <span class="toggle-track"></span>
+          </label>
+          <label class="te-label" for="${id}-national">I have worked with a national curriculum (e.g. NCERT, CBSE, IB, Edexcel)</label>
+        </div>
+
+        <!-- National selected → multiple national boards + optional state boards -->
+        <div class="te-conditional" id="${id}-national-body">
+          <div class="te-section-label">National Curricula</div>
+          <div id="${id}-national-boards"></div>
+          <button type="button" class="te-add-board-btn" onclick="teAddNationalBoard('${id}')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add national curriculum
+          </button>
+          <div class="te-section-label" style="margin-top:18px">Additional State Boards <span class="optional">(optional)</span></div>
+          <div id="${id}-state-boards-national"></div>
+          <button type="button" class="te-add-board-btn" onclick="teAddStateBoard('${id}', 'national')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add state board
+          </button>
+        </div>
+
+        <!-- No national → state boards only, no warning upfront -->
+        <div class="te-conditional" id="${id}-no-national-body">
+          <div class="te-section-label">State Boards</div>
+          <div id="${id}-state-boards-nonational"></div>
+          <button type="button" class="te-add-board-btn" onclick="teAddStateBoard('${id}', 'nonational'); teCheckIndiaCurricula('${id}')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add state board
+          </button>
+        </div>
+
+        <!-- Warning: only shown if India selected but zero boards added -->
+        <div class="te-badge warning" id="${id}-no-curricula-warning" style="margin-top:12px">
+          <div class="te-badge-label">No verification badge</div>
+          <p>Add at least one national or state curriculum to be eligible for a verification badge.</p>
+        </div>
+
+      </div>
+
+      <!-- USA badge previews container -->
+      <div class="te-conditional" id="${id}-usa-badges"></div>
+
+      <div class="te-upload-note te-conditional" id="${id}-upload-note" style="margin-top:14px">
+         Upload supporting documents in the <strong>CIP Details</strong> tab. Badges appear once admin verifies your documents.
+      </div>
+
+
+
+    </div>
+  `
+}
+
+function teToggleSchool(id) {
+  const on = document.getElementById(`${id}-school`).checked
+  teShow(`${id}-school-body`, on)
+  if (!on) teResetCountry(id)
+}
+
+function teHandleCountry(id) {
+  teResetCountry(id, true)
+  const country = document.getElementById(`${id}-country`).value
+  if (country === 'USA') {
+    teShow(`${id}-usa-section`, true)
+    teShow(`${id}-upload-note`, true)
+    teAddUSAState(id)
+  } else if (country === 'India') {
+    teShow(`${id}-india-section`, true)
+    teShow(`${id}-no-national-body`, true)
+    teShow(`${id}-upload-note`, true)
+    teCheckIndiaCurricula(id)
+  }
+}
+
+function teAddUSAState(id) {
+  const container = document.getElementById(`${id}-usa-states`)
+  const stateId = `${id}-us-${Date.now()}`
+  const stateOpts = TE_DATA['USA'].states.map(s => `<option value="${s}">${s}</option>`).join('')
+  const block = document.createElement('div')
+  block.className = 'usa-state-block'
+  block.id = stateId
+  block.innerHTML = `
+    <div class="state-header">
+      <select onchange="teHandleUSAStateChange('${stateId}', '${id}')">
+        <option value="">Select state…</option>${stateOpts}
+      </select>
+      <button type="button" class="remove-board" onclick="document.getElementById('${stateId}').remove()" title="Remove">×</button>
+    </div>
+    <div class="usa-state-curricula" id="${stateId}-curricula"></div>
+    <button type="button" class="te-add-board-btn" id="${stateId}-add-curr" style="display:none" onclick="teAddUSACurriculum('${stateId}', '${id}')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      Add curriculum
+    </button>
+  `
+  container.appendChild(block)
+}
+
+function teHandleUSAStateChange(stateId, id) {
+  const sel = document.querySelector(`#${stateId} .state-header select`)?.value
+  const currContainer = document.getElementById(`${stateId}-curricula`)
+  const addBtn = document.getElementById(`${stateId}-add-curr`)
+  if (currContainer) currContainer.innerHTML = ''
+  if (addBtn) addBtn.style.display = sel ? 'inline-flex' : 'none'
+  if (sel) teAddUSACurriculum(stateId, id)
+}
+
+// Simple flat curriculum list per state
+const USA_CURRICULA = {
+  default: ["Common Core Math","Common Core ELA","NGSS (Next Generation Science Standards)","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
+  Texas:        ["TEKS","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
+  California:   ["California Common Core","NGSS","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
+  Florida:      ["Florida B.E.S.T. Standards","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
+  "New York":   ["NY Next Generation Standards","Regents","Common Core Math","Common Core ELA","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
+  Virginia:     ["Virginia SOL","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
+  Alaska:       ["Alaska Content Standards","IB (International Baccalaureate)"],
+  Indiana:      ["Indiana Academic Standards","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
+  Minnesota:    ["Minnesota Academic Standards","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
+  Oklahoma:     ["Oklahoma Academic Standards","IB (International Baccalaureate)"],
+  Nebraska:     ["Nebraska Academic Standards","IB (International Baccalaureate)"],
+}
+
+function teAddUSACurriculum(stateId, id) {
+  const container = document.getElementById(`${stateId}-curricula`)
+  if (!container) return
+  const state = document.querySelector(`#${stateId} .state-header select`)?.value
+  const rowId = `${stateId}-uc-${Date.now()}`
+  const list = (state && USA_CURRICULA[state]) ? USA_CURRICULA[state] : USA_CURRICULA.default
+  const opts = list.map(c => `<option value="${c}">${c}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.innerHTML = `
+    <div class="board-row">
+      <div class="board-field">
+        <label>Curriculum</label>
+        <select onchange="teBoardBadge('${rowId}')">
+          <option value="">Select curriculum…</option>${opts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Years of experience</label>
+        <input type="number" min="0" max="50" placeholder="e.g. 3" onchange="teBoardBadge('${rowId}')">
+      </div>
+      <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
+    </div>
+    <div class="board-badge" id="${rowId}-badge"></div>
+  `
+  container.appendChild(row)
+}
+
+const AP_COURSES = [
+  "AP Calculus AB","AP Calculus BC","AP Statistics",
+  "AP Physics 1","AP Physics 2","AP Physics C: Mechanics","AP Physics C: E&M",
+  "AP Chemistry","AP Biology","AP Environmental Science",
+  "AP Computer Science A","AP Computer Science Principles",
+  "AP English Language & Composition","AP English Literature & Composition",
+  "AP US History","AP World History","AP European History","AP US Government & Politics","AP Comparative Government","AP Psychology",
+  "AP Economics: Microeconomics","AP Economics: Macroeconomics",
+  "AP Spanish Language","AP French Language","AP Chinese Language","AP German Language","AP Latin",
+  "AP Art History","AP Music Theory","AP Studio Art",
+]
+
+// US certification by state — generic fallback + state-specific
+const US_CERT_BY_STATE = {
+  default: [
+    "Standard Teaching License",
+    "Provisional / Intern License",
+    "Emergency / Substitute Permit",
+    "Alternative Pathway Certificate",
+  ],
+  California: ["Multiple Subject Credential (K–6)","Single Subject Credential (7–12)","Education Specialist Credential","Preliminary Credential","Clear Credential","Intern Credential","Short-Term Staff Permit (STSP)"],
+  "New York":  ["Initial Certificate","Professional Certificate","Transitional B/C Certificate","Intern Certificate","Teaching Assistant Certificate"],
+  Florida:     ["Temporary Certificate (3yr)","Professional Certificate (5yr)","Statement of Eligibility"],
+  Texas:       ["Standard Teaching Certificate (SBEC)","Probationary Certificate","Emergency Permit","Visiting International Teacher Permit"],
+}
+
+function teToggleAP(id) {
+  const on = document.getElementById(`${id}-ap-toggle`).checked
+  teShow(`${id}-ap-body`, on)
+  if (on && !document.getElementById(`${id}-ap-courses`).children.length) teAddAPCourse(id)
+  if (!on) document.getElementById(`${id}-ap-courses`).innerHTML = ''
+}
+
+function teAddAPCourse(id) {
+  const container = document.getElementById(`${id}-ap-courses`)
+  if (!container) return
+  const rowId = `${id}-ap-${Date.now()}`
+  const opts = AP_COURSES.map(c => `<option value="${c}">${c}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.innerHTML = `
+    <div class="board-row">
+      <div class="board-field">
+        <label>AP Course</label>
+        <select onchange="teBoardBadge('${rowId}')">
+          <option value="">Select course…</option>${opts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Years taught</label>
+        <input type="number" min="0" max="50" placeholder="e.g. 3" onchange="teBoardBadge('${rowId}')">
+      </div>
+      <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
+    </div>
+    <div class="board-badge" id="${rowId}-badge"></div>
+  `
+  container.appendChild(row)
+}
+
+function teToggleCert(id) {
+  const on = document.getElementById(`${id}-cert-toggle`).checked
+  teShow(`${id}-cert-body`, on)
+  if (on && !document.getElementById(`${id}-cert-rows`).children.length) teAddCertRow(id)
+  if (!on) document.getElementById(`${id}-cert-rows`).innerHTML = ''
+}
+
+function teAddCertRow(id) {
+  const container = document.getElementById(`${id}-cert-rows`)
+  if (!container) return
+  // Figure out which state(s) the tutor picked — use first one for cert list
+  const firstStateSel = document.querySelector(`#${id}-usa-states .state-header select`)
+  const state = firstStateSel?.value || ''
+  const list = US_CERT_BY_STATE[state] || US_CERT_BY_STATE.default
+  const rowId = `${id}-cert-${Date.now()}`
+  const stateOpts = TE_DATA['USA'].states.map(s => `<option value="${s}"${s===state?' selected':''}>${s}</option>`).join('')
+  const certOpts = list.map(c => `<option value="${c}">${c}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.innerHTML = `
+    <div class="board-row" style="grid-template-columns:120px 1fr 26px">
+      <div class="board-field">
+        <label>Issuing state</label>
+        <select onchange="teUpdateCertOptions('${rowId}')">
+          <option value="">Select…</option>${stateOpts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Certificate type</label>
+        <select id="${rowId}-type">
+          <option value="">Select state first…</option>${certOpts}
+        </select>
+      </div>
+      <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
+    </div>
+  `
+  container.appendChild(row)
+}
+
+function teUpdateCertOptions(rowId) {
+  const row = document.getElementById(rowId)
+  if (!row) return
+  const state = row.querySelector('select')?.value
+  const list = US_CERT_BY_STATE[state] || US_CERT_BY_STATE.default
+  const typeSel = document.getElementById(`${rowId}-type`)
+  if (!typeSel) return
+  typeSel.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join('')
+}
+
+function teAddNationalBoard(id) {
+  const container = document.getElementById(`${id}-national-boards`)
+  const rowId = `${id}-nb-${Date.now()}`
+  const opts = TE_DATA['India'].nationalCurricula.map(c => `<option value="${c}">${c}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.innerHTML = `
+    <div class="board-row">
+      <div class="board-field">
+        <label>National Curriculum</label>
+        <select onchange="teBoardBadge('${rowId}')">
+          <option value="">Select curriculum…</option>${opts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Years of experience</label>
+        <input type="number" min="0" max="50" placeholder="e.g. 3" onchange="teBoardBadge('${rowId}')">
+      </div>
+      <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove(); teCheckIndiaCurricula('${id}')" title="Remove">×</button>
+    </div>
+    <div class="board-badge" id="${rowId}-badge"></div>
+  `
+  container.appendChild(row)
+  teCheckIndiaCurricula(id)
+}
+
+function teAddStateBoard(id, section) {
+  const container = document.getElementById(`${id}-state-boards-${section}`)
+  const rowId = `${id}-sb-${section}-${Date.now()}`
+  const opts = TE_DATA['India'].stateBoards.map(b => `<option value="${b}">${b}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.innerHTML = `
+    <div class="board-row">
+      <div class="board-field">
+        <label>State Board</label>
+        <select onchange="teBoardBadge('${rowId}')">
+          <option value="">Select state board…</option>${opts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Years of experience</label>
+        <input type="number" min="0" max="50" placeholder="e.g. 3" onchange="teBoardBadge('${rowId}')">
+      </div>
+      <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove(); teCheckIndiaCurricula('${id}')" title="Remove">×</button>
+    </div>
+    <div class="board-badge" id="${rowId}-badge"></div>
+  `
+  container.appendChild(row)
+  teCheckIndiaCurricula(id)
+}
+
+function teBoardBadge(rowId) {
+  const row = document.getElementById(rowId)
+  if (!row) return
+  const sel = row.querySelector('select')?.value
+  const yoe = row.querySelector('input')?.value
+  const badge = document.getElementById(`${rowId}-badge`)
+  if (!badge) return
+  if (sel && yoe && parseInt(yoe) > 0) {
+    badge.classList.add('visible')
+    badge.innerHTML = `✦ Taught <em>${sel}</em> · <em>${yoe} yr${yoe==1?'':'s'}</em>`
+  } else {
+    badge.classList.remove('visible')
+  }
+}
+function teCheckIndiaCurricula(id) {
+  const hasNational = document.getElementById(`${id}-national-boards`)?.children.length > 0
+  const hasStateNational = document.getElementById(`${id}-state-boards-national`)?.children.length > 0
+  const hasStateNoNational = document.getElementById(`${id}-state-boards-nonational`)?.children.length > 0
+  const hasAny = hasNational || hasStateNational || hasStateNoNational
+  teShow(`${id}-no-curricula-warning`, !hasAny)
+}
+
+function teCheckIndiaCurricula(id) {
+  const hasNational = document.getElementById(`${id}-national-boards`)?.children.length > 0
+  const hasStateNational = document.getElementById(`${id}-state-boards-national`)?.children.length > 0
+  const hasStateNoNational = document.getElementById(`${id}-state-boards-nonational`)?.children.length > 0
+  const hasAny = hasNational || hasStateNational || hasStateNoNational
+  teShow(`${id}-no-curricula-warning`, !hasAny)
+}
+
+function teHandleNational(id) {
+  const on = document.getElementById(`${id}-national`).checked
+  teShow(`${id}-national-body`, on)
+  teShow(`${id}-no-national-body`, !on)
+  if (on) {
+    document.getElementById(`${id}-state-boards-nonational`).innerHTML = ''
+    if (!document.getElementById(`${id}-national-boards`).children.length) teAddNationalBoard(id)
+  } else {
+    document.getElementById(`${id}-national-boards`).innerHTML = ''
+    document.getElementById(`${id}-state-boards-national`).innerHTML = ''
+  }
+  teCheckIndiaCurricula(id)
+}
+
+
+
+
+// USA state curriculum badge (per subject block)
+function teUpdateBadge(id) {}
+
+function teResetCountry(id, keepCountry = false) {
+  if (!keepCountry) { const c = document.getElementById(`${id}-country`); if(c) c.value='' }
+  ;['usa-section','india-section','national-body','no-national-body','usa-badges','upload-note','no-curricula-warning'].forEach(s => teShow(`${id}-${s}`, false))
+  const nt = document.getElementById(`${id}-national`); if(nt) nt.checked = false
+  ;['national-boards','state-boards-national','state-boards-nonational','usa-states'].forEach(s => {
+    const el = document.getElementById(`${id}-${s}`); if(el) el.innerHTML = ''
+  })
+  // Clear bg canvas
+  const bg = document.getElementById(`${id}-bg`)
+  if (bg) bg.innerHTML = ''
+}
+
+function teShow(id, show) {
+  const el = document.getElementById(id)
+  if (!el) return
+  if (show) el.classList.add('visible')
+  else el.classList.remove('visible')
+}
+
+function teRemove(id) {
+  document.getElementById(id)?.remove()
+  teUpdateNumbers()
+}
+
+function teUpdateNumbers() {
+  document.querySelectorAll('.subject-block').forEach((b, i) => {
+    const num = b.querySelector('[id$="-num"]')
+    if (num) num.textContent = `Subject ${i + 1}`
+  })
+}
+
+// Init with one subject
+teAddSubject()
+
+function teToggleIB(id) {
+  const on = document.getElementById(`${id}-ib-toggle`).checked
+  teShow(`${id}-ib-body`, on)
+}
+
+function teToggleCambridge(id) {
+  const on = document.getElementById(`${id}-cam-toggle`).checked
+  teShow(`${id}-cam-body`, on)
+}
+
+function teAddIBProgramme(id) {
+  const container = document.getElementById(`${id}-ib-programmes`)
+  const rowId = `${id}-ib-${Date.now()}`
+  const progs = ["IB PYP (Primary Years Programme)","IB MYP (Middle Years Programme)","IB DP (Diploma Programme)","IB CP (Career-related Programme)"]
+  const opts = progs.map(p => `<option value="${p}">${p}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.innerHTML = `
+    <div class="board-row">
+      <div class="board-field">
+        <label>IB Programme</label>
+        <select onchange="teBoardBadge('${rowId}')">
+          <option value="">Select programme...</option>${opts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Years of experience</label>
+        <input type="number" min="0" max="50" placeholder="e.g. 3" onchange="teBoardBadge('${rowId}')">
+      </div>
+      <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
+    </div>
+    <div class="board-badge" id="${rowId}-badge"></div>
+  `
+  container.appendChild(row)
+}
+
+function teAddCambridgeProgramme(id) {
+  const container = document.getElementById(`${id}-cam-programmes`)
+  const rowId = `${id}-cam-${Date.now()}`
+  const progs = ["Cambridge Primary","Cambridge Lower Secondary","Cambridge IGCSE","Cambridge O Level","Cambridge AS Level","Cambridge A Level","Cambridge Pre-U"]
+  const opts = progs.map(p => `<option value="${p}">${p}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.innerHTML = `
+    <div class="board-row">
+      <div class="board-field">
+        <label>Cambridge Programme</label>
+        <select onchange="teBoardBadge('${rowId}')">
+          <option value="">Select programme...</option>${opts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Years of experience</label>
+        <input type="number" min="0" max="50" placeholder="e.g. 3" onchange="teBoardBadge('${rowId}')">
+      </div>
+      <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
+    </div>
+    <div class="board-badge" id="${rowId}-badge"></div>
+  `
+  container.appendChild(row)
+}
+
+</script>
+</body>
+</html>
