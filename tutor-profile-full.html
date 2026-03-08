@@ -263,14 +263,59 @@
   .te-container {
     background: #f0f6fc;
     border-radius: 10px;
-    padding: 20px 24px;
+    padding: 24px 28px;
+  }
+
+  .cred-section {
+    background: white;
+    border: 1px solid #dce8f5;
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 4px rgba(13,111,196,0.06);
+  }
+
+  .cred-desc {
+    font-size: 0.8rem;
+    color: #7a9ab8;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── Platform multi-select chips ── */
+  .platform-multiselect {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .platform-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border: 1px solid #cde0f5;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: #4a7fa5;
+    background: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .platform-chip input { display: none; }
+  .platform-chip:hover { border-color: #1a8fe3; color: #1a8fe3; }
+  .platform-chip:has(input:checked) {
+    background: #e8f2fc;
+    border-color: #1a8fe3;
+    color: #1264a3;
+    font-weight: 600;
   }
 
   .te-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .te-header h2 {
@@ -279,41 +324,60 @@
     color: #1a1a2e;
   }
 
+  /* ── Subject block card ── */
   .subject-block {
     background: white;
-    border: 1px solid #d8e8f5;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 14px;
+    border: 1px solid #dce8f5;
+    border-radius: 12px;
+    margin-bottom: 16px;
     position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(13,111,196,0.06);
+  }
+
+  /* Colored left accent by country */
+  .subject-block::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: #d0e6f7;
+    border-radius: 12px 0 0 12px;
+    transition: background 0.25s;
+  }
+  .subject-block.country-usa::before  { background: linear-gradient(180deg, #3b82f6, #1a8fe3); }
+  .subject-block.country-india::before { background: linear-gradient(180deg, #f97316, #16a34a); }
+
+  .subject-block-inner {
+    padding: 18px 20px 20px 24px;
   }
 
   .subject-block-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
 
   .subject-num {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #1a8fe3;
     background: #e3f2fd;
     padding: 3px 10px;
-    border-radius: 10px;
+    border-radius: 20px;
   }
 
   .remove-subject {
     background: none;
-    border: 1px solid #d8e8f5;
+    border: 1px solid #e0edf7;
     border-radius: 50%;
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     cursor: pointer;
-    color: #8aacca;
+    color: #aac4da;
     font-size: 1rem;
     display: flex;
     align-items: center;
@@ -321,53 +385,62 @@
     transition: all 0.15s;
     line-height: 1;
   }
+  .remove-subject:hover { border-color: #e05a3a; color: #e05a3a; background: #fdf0ec; }
 
-  .remove-subject:hover {
-    border-color: #e05a3a;
-    color: #e05a3a;
-    background: #fdf0ec;
+  /* ── Two column layout for subject + country ── */
+  .te-top-row {
+    display: grid;
+    grid-template-columns: 1fr 180px;
+    gap: 20px;
+    align-items: end;
+    margin-bottom: 18px;
   }
 
-  /* toggle */
+  /* ── Toggle rows ── */
   .te-toggle-row {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid #eaf3fb;
-    margin-bottom: 16px;
+    padding: 11px 14px;
+    background: #f7fbff;
+    border: 1px solid #e4eff9;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
   }
+  .te-toggle-row:hover { border-color: #b8d8f5; background: #eef6fd; }
+  .te-toggle-row.toggle-active { border-color: #90c4f0; background: #e8f4fd; }
 
   .te-toggle-row label.te-label {
-    font-size: 0.875rem;
-    color: #1a1a2e;
+    font-size: 0.845rem;
+    color: #2a3a4e;
     cursor: pointer;
     margin: 0;
+    font-weight: 500;
   }
 
+  /* ── Toggle switch ── */
   .toggle {
     position: relative;
-    width: 40px;
-    height: 22px;
+    width: 38px;
+    height: 21px;
     flex-shrink: 0;
   }
-
   .toggle input { opacity: 0; width: 0; height: 0; }
-
   .toggle-track {
     position: absolute;
     inset: 0;
     background: #c8dcea;
-    border-radius: 22px;
+    border-radius: 21px;
     cursor: pointer;
     transition: background 0.2s;
   }
-
   .toggle-track:before {
     content: '';
     position: absolute;
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     left: 3px;
     top: 3px;
     background: white;
@@ -375,182 +448,111 @@
     transition: transform 0.2s;
     box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
-
   .toggle input:checked + .toggle-track { background: #1a8fe3; }
-  .toggle input:checked + .toggle-track:before { transform: translateX(18px); }
+  .toggle input:checked + .toggle-track:before { transform: translateX(17px); }
 
-  /* te fields */
-  .te-field {
-    margin-bottom: 14px;
-  }
+  /* ── Fields ── */
+  .te-field { margin-bottom: 16px; }
 
   .te-field label {
     display: block;
-    font-size: 0.78rem;
-    color: #5a7a9a;
-    margin-bottom: 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #7a9ab5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
   }
 
   .te-field .optional {
-    font-weight: 300;
-    color: #8aacca;
-    font-size: 0.72rem;
-    margin-left: 3px;
+    font-weight: 400;
+    color: #aac4da;
+    font-size: 0.7rem;
+    margin-left: 4px;
+    text-transform: none;
+    letter-spacing: 0;
   }
 
   .te-field select,
   .te-field input[type="number"] {
     width: 100%;
     border: none;
-    border-bottom: 1.5px solid #b8d4ea;
+    border-bottom: 2px solid #d4e8f5;
     background: transparent;
     font-family: 'Inter', sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     color: #1a1a2e;
-    padding: 4px 0;
+    padding: 5px 0;
     outline: none;
     transition: border-color 0.15s;
     appearance: none;
     -webkit-appearance: none;
     cursor: pointer;
   }
-
   .te-field select:focus,
-  .te-field input:focus {
-    border-bottom-color: #1a8fe3;
-  }
+  .te-field input:focus { border-bottom-color: #1a8fe3; }
 
-  .te-two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  /* conditional */
+  /* ── Conditional sections ── */
   .te-conditional {
     display: none;
     animation: teFade 0.2s ease;
   }
-
   .te-conditional.visible { display: block; }
 
   @keyframes teFade {
-    from { opacity: 0; transform: translateY(-4px); }
+    from { opacity: 0; transform: translateY(-5px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  /* badges */
-  .te-badge {
-    border-radius: 7px;
-    padding: 12px 14px;
-    margin-top: 14px;
-    display: none;
+  /* ── Indented sub-section (shown when toggle is on) ── */
+  .te-indent {
+    border-left: 3px solid #d0e8f8;
+    padding-left: 16px;
+    margin: 10px 0 14px 6px;
   }
 
-  .te-badge.visible { display: block; }
-
-  .te-badge.success {
-    background: #e8f5e9;
-    border: 1px solid #a5d6a7;
-  }
-
-  .te-badge.warning {
-    background: #fdf3ec;
-    border: 1px solid #f0c4a8;
-  }
-
-  .te-badge-label {
-    font-size: 0.67rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 5px;
-  }
-
-  .te-badge.success .te-badge-label { color: #2e7d32; }
-  .te-badge.warning .te-badge-label { color: #c05a20; }
-
-  .te-badge p {
-    font-size: 0.825rem;
-    color: #1a1a2e;
-  }
-
-  .te-badge p em {
-    font-style: normal;
-    font-weight: 600;
-    color: #1a7a32;
-  }
-
-  .te-upload-note {
-    background: #e3f2fd;
-    border: 1px solid #90caf9;
-    border-radius: 7px;
-    padding: 10px 14px;
-    font-size: 0.8rem;
-    color: #0d6fc4;
-    margin-top: 12px;
-  }
-
+  /* ── Section labels ── */
   .te-section-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #8aacca;
-    margin: 18px 0 12px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #d8e8f5;
-  }
-
-  /* add subject */
-  .add-subject-btn {
+    color: #9ab5cc;
+    margin: 18px 0 10px;
     display: flex;
     align-items: center;
     gap: 8px;
-    background: none;
-    border: 1.5px dashed #b8d4ea;
-    border-radius: 8px;
-    padding: 12px 18px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.825rem;
-    color: #5a7a9a;
-    cursor: pointer;
-    width: 100%;
-    transition: all 0.15s;
-    margin-top: 4px;
+  }
+  .te-section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e0edf7;
   }
 
-  .add-subject-btn:hover {
-    border-color: #1a8fe3;
-    color: #1a8fe3;
-    background: #e3f2fd;
-  }
-
-  /* ── Country background iconography ── */
-  .subject-block {
-    position: relative;
-    overflow: hidden;
-  }
-
+  /* ── USA state block ── */
   .usa-state-block {
-    background: #f7fbff;
-    border: 1px solid #d8e8f5;
-    border-radius: 7px;
-    padding: 14px;
+    background: #f5f9fd;
+    border: 1px solid #dce8f5;
+    border-radius: 8px;
+    padding: 14px 16px;
     margin-bottom: 10px;
+    transition: border-color 0.15s;
   }
+  .usa-state-block:hover { border-color: #b8d8f5; }
 
   .usa-state-block .state-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
+    gap: 10px;
+    margin-bottom: 0;
   }
 
   .usa-state-block .state-header select {
     flex: 1;
     border: none;
-    border-bottom: 1.5px solid #b8d4ea;
+    border-bottom: 2px solid #d4e8f5;
     background: transparent;
     font-family: 'Inter', sans-serif;
     font-size: 0.875rem;
@@ -559,95 +561,43 @@
     outline: none;
     appearance: none;
     -webkit-appearance: none;
-    margin-right: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s;
   }
-
   .usa-state-block .state-header select:focus { border-bottom-color: #1a8fe3; }
 
-  .usa-state-curricula { margin-top: 10px; }
+  .usa-state-curricula { margin-top: 12px; }
 
-
+  /* ── Board rows (curriculum / cert rows) ── */
   .board-row {
     background: #f7fbff;
-    border: 1px solid #d8e8f5;
-    border-radius: 7px;
+    border: 1px solid #dce8f5;
+    border-radius: 8px;
     padding: 12px 14px;
     margin-bottom: 8px;
     display: grid;
-    grid-template-columns: 1fr 120px 26px;
-    gap: 12px;
+    grid-template-columns: 1fr 110px 26px;
+    gap: 14px;
     align-items: end;
+    transition: border-color 0.15s;
   }
+  .board-row:hover { border-color: #b8d8f5; }
 
   .board-row .board-field label {
     display: block;
-    font-size: 0.72rem;
-    color: #5a7a9a;
-    margin-bottom: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8aacca;
+    margin-bottom: 5px;
   }
 
   .board-row .board-field select,
   .board-row .board-field input {
     width: 100%;
     border: none;
-    border-bottom: 1.5px solid #b8d4ea;
-    background: transparent;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.85rem;
-    color: #1a1a2e;
-    padding: 3px 0;
-    outline: none;
-    appearance: none;
-    -webkit-appearance: none;
-  }
-
-  .board-row .board-field select:focus,
-  .board-row .board-field input:focus { border-bottom-color: #1a8fe3; }
-
-  .board-badge {
-    background: #e8f5e9;
-    border: 1px solid #a5d6a7;
-    border-radius: 5px;
-    padding: 5px 9px;
-    font-size: 0.72rem;
-    color: #2e7d32;
-    margin-top: 6px;
-    display: none;
-  }
-
-  .board-badge.visible { display: block; }
-  .board-badge em { font-style: normal; font-weight: 600; }
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: none;
-    border: 1px dashed #90caf9;
-    border-radius: 6px;
-    padding: 7px 12px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.78rem;
-    color: #1a8fe3;
-    cursor: pointer;
-    margin-top: 8px;
-    transition: all 0.15s;
-  }
-
-  .te-add-board-btn:hover {
-    background: #e3f2fd;
-    border-color: #1a8fe3;
-  }
-
-  .state-board-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-
-  .state-board-row select {
-    flex: 1;
-    border: none;
-    border-bottom: 1.5px solid #b8d4ea;
+    border-bottom: 2px solid #d4e8f5;
     background: transparent;
     font-family: 'Inter', sans-serif;
     font-size: 0.875rem;
@@ -656,20 +606,115 @@
     outline: none;
     appearance: none;
     -webkit-appearance: none;
+    transition: border-color 0.15s;
+  }
+  .board-row .board-field select:focus,
+  .board-row .board-field input:focus { border-bottom-color: #1a8fe3; }
+
+  /* ── Confirmation badges ── */
+  .board-badge {
+    background: linear-gradient(135deg, #e8f5e9, #f0faf0);
+    border: 1px solid #a5d6a7;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    color: #2e7d32;
+    margin-top: 6px;
+    display: none;
+    font-weight: 500;
+  }
+  .board-badge.visible { display: flex; align-items: center; gap: 6px; }
+  .board-badge em { font-style: normal; font-weight: 700; }
+
+  /* ── Credential license badge (endpoint) ── */
+  .cert-badge {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #e8f5e9, #f0faf0);
+    border: 1.5px solid #81c784;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1b5e20;
+    box-shadow: 0 2px 8px rgba(46,125,50,0.1);
+  }
+  .cert-badge.visible { display: flex; }
+  .cert-badge svg { flex-shrink: 0; color: #2e7d32; }
+  .cert-badge span { flex: 1; }
+
+  /* ── te-badge (section-level badges) ── */
+  .te-badge {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    display: none;
+  }
+  .te-badge.visible { display: block; }
+  .te-badge.success { background: #e8f5e9; border: 1px solid #a5d6a7; }
+  .te-badge.warning { background: #fff8f0; border: 1px solid #f0c4a8; }
+  .te-badge-label {
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .te-badge.success .te-badge-label { color: #2e7d32; }
+  .te-badge.warning .te-badge-label { color: #c05a20; }
+  .te-badge p { font-size: 0.82rem; color: #1a1a2e; }
+  .te-badge p em { font-style: normal; font-weight: 600; color: #1a7a32; }
+
+  /* ── Upload note ── */
+  .te-upload-note {
+    background: linear-gradient(135deg, #e3f2fd, #eef7ff);
+    border: 1px solid #90caf9;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    color: #0d6fc4;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .te-upload-note::before { content: 'ℹ'; font-weight: 700; font-size: 0.9rem; }
+
+  /* ── Add board / curriculum buttons ── */
+  .te-add-board-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border: 1.5px dashed #b8d8f5;
+    border-radius: 7px;
+    padding: 7px 13px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #4a8fc0;
     cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.15s;
+  }
+  .te-add-board-btn:hover {
+    background: #e8f4fd;
+    border-color: #1a8fe3;
+    color: #1a8fe3;
   }
 
-  .state-board-row select:focus { border-bottom-color: #1a8fe3; }
-
+  /* ── Remove board button ── */
   .remove-board {
     background: none;
-    border: 1px solid #d8e8f5;
+    border: 1px solid #dce8f5;
     border-radius: 50%;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     cursor: pointer;
-    color: #8aacca;
-    font-size: 0.9rem;
+    color: #aac4da;
+    font-size: 0.95rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -677,32 +722,65 @@
     transition: all 0.15s;
     line-height: 1;
   }
-
   .remove-board:hover { border-color: #e05a3a; color: #e05a3a; background: #fdf0ec; }
+
+  /* ── Add subject button ── */
+  .add-subject-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: white;
+    border: 2px dashed #c4dff0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.845rem;
+    font-weight: 500;
+    color: #6a9ab8;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.18s;
+    margin-top: 6px;
+  }
+  .add-subject-btn:hover {
+    border-color: #1a8fe3;
+    color: #1a8fe3;
+    background: #eef6fd;
+    box-shadow: 0 2px 8px rgba(26,143,227,0.1);
+  }
+
+  /* ── Save row ── */
+  .save-row {
     display: flex;
     justify-content: flex-end;
-    margin-top: 20px;
+    margin-top: 24px;
   }
 
   .save-btn {
-    background: #1a8fe3;
+    background: linear-gradient(135deg, #1a8fe3, #0d6fc4);
     color: white;
     border: none;
-    border-radius: 7px;
-    padding: 10px 28px;
+    border-radius: 8px;
+    padding: 11px 32px;
     font-family: 'Inter', sans-serif;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: all 0.15s;
+    box-shadow: 0 2px 8px rgba(13,111,196,0.25);
   }
-
-  .save-btn:hover { background: #0d6fc4; }
+  .save-btn:hover {
+    background: linear-gradient(135deg, #0d6fc4, #0a5ba8);
+    box-shadow: 0 4px 14px rgba(13,111,196,0.35);
+    transform: translateY(-1px);
+  }
 
   @media (max-width: 600px) {
     .form-grid { grid-template-columns: 1fr; }
     .form-field:nth-child(even) { padding-left: 0; border-left: none; }
     .te-two-col { grid-template-columns: 1fr; }
+    .te-top-row { grid-template-columns: 1fr; }
     .upload-grid { grid-template-columns: 1fr; }
     .nav-bar { gap: 2px; }
     .nav-tab { padding: 7px 10px; font-size: 0.75rem; }
@@ -720,6 +798,10 @@
   <button class="nav-tab" onclick="switchTab('teaching', this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
     Teaching Experience
+  </button>
+  <button class="nav-tab" onclick="switchTab('credentials', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a4 4 0 018 0v2"/><path d="M9 14l2 2 4-4"/></svg>
+    Credentials &amp; Licenses
   </button>
   <button class="nav-tab" onclick="switchTab('bank', this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg>
@@ -839,12 +921,85 @@
         <button class="edit-btn">✎ Edit</button>
       </div>
 
-      <div id="te-subjects"></div>
+      <!-- Section 1: Classroom Teaching -->
+      <div class="cred-section" style="margin-bottom:20px">
+        <div class="te-section-label" style="margin-top:0">Classroom Teaching</div>
+        <p class="cred-desc">Subjects you have taught in a formal school setting.</p>
+        <div id="te-subjects"></div>
+        <button class="add-subject-btn" onclick="teAddSubject()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+          Add subject
+        </button>
+      </div>
 
-      <button class="add-subject-btn" onclick="teAddSubject()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
-        Add another subject
-      </button>
+      <!-- Section 2: Other Teaching Experience -->
+      <div class="cred-section" style="margin-bottom:20px">
+        <div class="te-section-label" style="margin-top:0">Other Teaching Experience</div>
+        <p class="cred-desc">Teaching assistant, student teaching, substitute, paraprofessional, homeschool, corporate trainer, etc.</p>
+        <div id="other-exp-rows"></div>
+        <button type="button" class="te-add-board-btn" onclick="teAddOtherExp()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Add role
+        </button>
+      </div>
+
+      <!-- Section 3: College / University Teaching -->
+      <div class="cred-section" style="margin-bottom:20px">
+        <div class="te-section-label" style="margin-top:0">College &amp; University Teaching</div>
+        <p class="cred-desc">Adjunct, lecturer, graduate teaching fellow, or full instructor roles at the post-secondary level.</p>
+        <div id="college-exp-rows"></div>
+        <button type="button" class="te-add-board-btn" onclick="teAddCollegeExp()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Add role
+        </button>
+      </div>
+
+      <!-- Section 4: Tutoring & Test Prep -->
+      <div class="cred-section">
+        <div class="te-section-label" style="margin-top:0">Tutoring &amp; Test Prep</div>
+        <p class="cred-desc">Private tutoring, online platforms (Wyzant, Preply, Varsity Tutors…), or test prep organisations (Kaplan, Princeton Review, Kumon…).</p>
+        <div id="tutor-exp-rows"></div>
+        <button type="button" class="te-add-board-btn" onclick="teAddTutorExp()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Add experience
+        </button>
+      </div>
+
+      <div class="save-row">
+        <button class="save-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Credentials & Licenses ── -->
+  <div class="tab-panel" id="panel-credentials">
+    <div class="te-container">
+      <div class="te-header">
+        <h2>Credentials &amp; Licenses</h2>
+        <button class="edit-btn">✎ Edit</button>
+      </div>
+
+      <!-- Teaching License -->
+      <div class="cred-section">
+        <div class="te-section-label" style="margin-top:0">Teaching License / Certification</div>
+        <p class="cred-desc">Government-issued teaching license or certification — not tied to any specific subject.</p>
+        <div id="cert-rows"></div>
+        <button type="button" class="te-add-board-btn" onclick="teAddCertRow()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Add license / certification
+        </button>
+      </div>
+
+      <!-- Subject Competency Exams -->
+      <div class="cred-section" style="margin-top:28px">
+        <div class="te-section-label">Subject Competency Exams</div>
+        <p class="cred-desc">Standardised exams that verify subject knowledge — e.g. Praxis, CTET, UGC NET, LANTITE. Separate from your teaching license.</p>
+        <div id="exam-rows"></div>
+        <button type="button" class="te-add-board-btn" onclick="teAddExamRow()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Add exam / test score
+        </button>
+      </div>
 
       <div class="save-row">
         <button class="save-btn">Save Changes</button>
@@ -986,6 +1141,7 @@ const USA_STATE_STANDARDS = {
   "Colorado":       { standard: "Colorado Academic Standards (CAS)", ccss: true },
   "Connecticut":    { standard: "CT Core Standards", ccss: true },
   "Delaware":       { standard: "Delaware Learning Standards", ccss: true },
+  "District of Columbia": { standard: "DC Common Core State Standards", ccss: true },
   "Florida":        { standard: "Florida B.E.S.T. Standards", ccss: false },
   "Georgia":        { standard: "Georgia Standards of Excellence (GSE)", ccss: false },
   "Hawaii":         { standard: "Hawaii Common Core Standards", ccss: true },
@@ -1032,13 +1188,13 @@ const USA_STATE_STANDARDS = {
 
 const TE_DATA = {
   USA: {
-    states: ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"],
+    states: ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"],
   },
   India: {
     nationalCurricula: [
       "CBSE — Central Board of Secondary Education",
-      "CISCE / ICSE (Grade X)",
-      "CISCE / ISC (Grade XII)",
+      "ICSE — Indian Certificate of Secondary Education (Grade X)",
+      "ISC — Indian School Certificate (Grade XII)",
       "NIOS — National Institute of Open Schooling",
       "IB PYP / MYP / DP",
       "Cambridge IGCSE / O Level",
@@ -1101,133 +1257,126 @@ function buildTE(id, num) {
   const subjectOpts = SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('')
   const countryOpts = Object.keys(TE_DATA).map(c => `<option value="${c}">${c}</option>`).join('')
   return `
-    <div class="subject-block-header">
-    <div class="country-bg" id="${id}-bg"></div>
-
-    <div class="te-field">
-      <label>Subject</label>
-      <select>
-        <option value="">Select subject…</option>
-        ${subjectOpts}
-      </select>
-    </div>
-
-    <div class="te-toggle-row">
-      <label class="toggle">
-        <input type="checkbox" id="${id}-school" onchange="teToggleSchool('${id}')">
-        <span class="toggle-track"></span>
-      </label>
-      <label class="te-label" for="${id}-school">I have experience teaching this at a school</label>
-    </div>
-
-    <div class="te-conditional" id="${id}-school-body">
-
-      <div class="te-field">
-        <label>Country</label>
-        <select id="${id}-country" onchange="teHandleCountry('${id}')">
-          <option value="">Select country…</option>
-          ${countryOpts}
-        </select>
+    <div class="subject-block-inner">
+      <div class="subject-block-header">
+        <span class="subject-num" id="${id}-num">Subject ${num}</span>
+        <button type="button" class="remove-subject" onclick="teRemove('${id}')" title="Remove">×</button>
       </div>
 
-      <!-- USA: state → primary curriculum + AP toggle + certification -->
-      <div class="te-conditional" id="${id}-usa-section">
-        <div id="${id}-usa-states"></div>
-        <button type="button" class="te-add-board-btn" onclick="teAddUSAState('${id}')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-          Add state
-        </button>
+      <!-- Subject + Country side by side -->
+      <div class="te-top-row">
+        <div class="te-field" style="margin-bottom:0">
+          <label>Subject</label>
+          <select id="${id}-subject" onchange="teHandleSubjectChange('${id}')">
+            <option value="">Select subject…</option>
+            ${subjectOpts}
+          </select>
+        </div>
+        <div class="te-field" style="margin-bottom:0">
+          <label>Country</label>
+          <select id="${id}-country" onchange="teHandleCountry('${id}')">
+            <option value="">Select…</option>
+            ${countryOpts}
+          </select>
+        </div>
+      </div>
 
-        <!-- AP toggle -->
-        <div class="te-toggle-row" style="margin-top:14px">
-          <label class="toggle">
-            <input type="checkbox" id="${id}-ap-toggle" onchange="teToggleAP('${id}')">
+      <!-- School toggle -->
+      <div style="margin-top:16px">
+        <div class="te-toggle-row" onclick="document.getElementById('${id}-school').click()">
+          <label class="toggle" onclick="event.stopPropagation()">
+            <input type="checkbox" id="${id}-school" onchange="teToggleSchool('${id}')">
             <span class="toggle-track"></span>
           </label>
-          <label class="te-label" for="${id}-ap-toggle">I also taught AP (Advanced Placement) courses</label>
+          <label class="te-label" for="${id}-school">I taught this subject at a school or institution</label>
         </div>
-        <div class="te-conditional" id="${id}-ap-body">
-          <div id="${id}-ap-courses"></div>
-          <button type="button" class="te-add-board-btn" onclick="teAddAPCourse('${id}')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-            Add AP course
-          </button>
-        </div>
+      </div>
 
-        <!-- Certification -->
-        <div style="margin-top:18px; padding-top:14px; border-top:1px solid #e0edf7">
-          <div class="te-toggle-row">
-            <label class="toggle">
-              <input type="checkbox" id="${id}-cert-toggle" onchange="teToggleCert('${id}')">
+      <div class="te-conditional" id="${id}-school-body">
+
+        <!-- ── USA section ── -->
+        <div class="te-conditional" id="${id}-usa-section">
+          <div class="te-section-label">States Taught</div>
+          <div id="${id}-usa-states"></div>
+          <button type="button" class="te-add-board-btn" onclick="teAddUSAState('${id}')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Add another state
+          </button>
+
+          <div class="te-section-label" style="margin-top:20px">Advanced & Overlay Programmes</div>
+
+          <div class="te-toggle-row" onclick="document.getElementById('${id}-ap-toggle').click()">
+            <label class="toggle" onclick="event.stopPropagation()">
+              <input type="checkbox" id="${id}-ap-toggle" onchange="teToggleAP('${id}')">
               <span class="toggle-track"></span>
             </label>
-            <label class="te-label" for="${id}-cert-toggle">I am certified to teach in the US</label>
+            <label class="te-label" for="${id}-ap-toggle">I taught AP (Advanced Placement) courses</label>
           </div>
-          <div class="te-conditional" id="${id}-cert-body">
-            <div id="${id}-cert-rows"></div>
-            <button type="button" class="te-add-board-btn" onclick="teAddCertRow('${id}')">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-              Add certification
-            </button>
+          <div class="te-conditional" id="${id}-ap-body">
+            <div class="te-indent">
+              <div id="${id}-ap-courses"></div>
+              <button type="button" class="te-add-board-btn" onclick="teAddAPCourse('${id}')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                Add AP course
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── India section ── -->
+        <div class="te-conditional" id="${id}-india-section">
+          <div class="te-section-label">Curricula & Boards</div>
+
+          <div class="te-toggle-row" onclick="document.getElementById('${id}-national').click()">
+            <label class="toggle" onclick="event.stopPropagation()">
+              <input type="checkbox" id="${id}-national" onchange="teHandleNational('${id}')">
+              <span class="toggle-track"></span>
+            </label>
+            <label class="te-label" for="${id}-national">I worked with a national curriculum (e.g. CBSE, IB, Cambridge)</label>
+          </div>
+
+          <div class="te-conditional" id="${id}-national-body">
+            <div class="te-indent">
+              <div class="te-section-label">National Curricula</div>
+              <div id="${id}-national-boards"></div>
+              <button type="button" class="te-add-board-btn" onclick="teAddNationalBoard('${id}')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                Add national curriculum
+              </button>
+              <div class="te-section-label" style="margin-top:16px">State Boards <span class="optional">(optional)</span></div>
+              <div id="${id}-state-boards-national"></div>
+              <button type="button" class="te-add-board-btn" onclick="teAddStateBoard('${id}', 'national')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                Add state board
+              </button>
+            </div>
+          </div>
+
+          <div class="te-conditional" id="${id}-no-national-body">
+            <div class="te-indent">
+              <div class="te-section-label">State Boards</div>
+              <div id="${id}-state-boards-nonational"></div>
+              <button type="button" class="te-add-board-btn" onclick="teAddStateBoard('${id}', 'nonational'); teCheckIndiaCurricula('${id}')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                Add state board
+              </button>
+            </div>
+          </div>
+
+          <div class="te-badge warning" id="${id}-no-curricula-warning" style="margin-top:12px">
+            <div class="te-badge-label">No verification badge</div>
+            <p>Add at least one national or state curriculum to be eligible for a verification badge.</p>
           </div>
         </div>
 
-      </div>
+        <div class="te-conditional" id="${id}-usa-badges"></div>
 
-
-      <!-- India: national curriculum + state boards -->
-      <div class="te-conditional" id="${id}-india-section">
-
-        <div class="te-toggle-row">
-          <label class="toggle">
-            <input type="checkbox" id="${id}-national" onchange="teHandleNational('${id}')">
-            <span class="toggle-track"></span>
-          </label>
-          <label class="te-label" for="${id}-national">I have worked with a national curriculum (e.g. NCERT, CBSE, IB, Edexcel)</label>
-        </div>
-
-        <!-- National selected → multiple national boards + optional state boards -->
-        <div class="te-conditional" id="${id}-national-body">
-          <div class="te-section-label">National Curricula</div>
-          <div id="${id}-national-boards"></div>
-          <button type="button" class="te-add-board-btn" onclick="teAddNationalBoard('${id}')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-            Add national curriculum
-          </button>
-          <div class="te-section-label" style="margin-top:18px">Additional State Boards <span class="optional">(optional)</span></div>
-          <div id="${id}-state-boards-national"></div>
-          <button type="button" class="te-add-board-btn" onclick="teAddStateBoard('${id}', 'national')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-            Add state board
-          </button>
-        </div>
-
-        <!-- No national → state boards only, no warning upfront -->
-        <div class="te-conditional" id="${id}-no-national-body">
-          <div class="te-section-label">State Boards</div>
-          <div id="${id}-state-boards-nonational"></div>
-          <button type="button" class="te-add-board-btn" onclick="teAddStateBoard('${id}', 'nonational'); teCheckIndiaCurricula('${id}')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-            Add state board
-          </button>
-        </div>
-
-        <!-- Warning: only shown if India selected but zero boards added -->
-        <div class="te-badge warning" id="${id}-no-curricula-warning" style="margin-top:12px">
-          <div class="te-badge-label">No verification badge</div>
-          <p>Add at least one national or state curriculum to be eligible for a verification badge.</p>
+        <div class="te-upload-note te-conditional" id="${id}-upload-note">
+          Upload supporting documents in the <strong>CIP Details</strong> tab. Badges appear once admin verifies.
         </div>
 
       </div>
-
-      <!-- USA badge previews container -->
-      <div class="te-conditional" id="${id}-usa-badges"></div>
-
-      <div class="te-upload-note te-conditional" id="${id}-upload-note" style="margin-top:14px">
-         Upload supporting documents in the <strong>CIP Details</strong> tab. Badges appear once admin verifies your documents.
-      </div>
-
-
 
     </div>
   `
@@ -1242,6 +1391,12 @@ function teToggleSchool(id) {
 function teHandleCountry(id) {
   teResetCountry(id, true)
   const country = document.getElementById(`${id}-country`).value
+  const block = document.getElementById(id)
+  if (block) {
+    block.classList.remove('country-usa','country-india')
+    if (country === 'USA') block.classList.add('country-usa')
+    if (country === 'India') block.classList.add('country-india')
+  }
   if (country === 'USA') {
     teShow(`${id}-usa-section`, true)
     teShow(`${id}-upload-note`, true)
@@ -1286,19 +1441,290 @@ function teHandleUSAStateChange(stateId, id) {
   if (sel) teAddUSACurriculum(stateId, id)
 }
 
-// Simple flat curriculum list per state
-const USA_CURRICULA = {
-  default: ["Common Core Math","Common Core ELA","NGSS (Next Generation Science Standards)","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
-  Texas:        ["TEKS","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
-  California:   ["California Common Core","NGSS","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
-  Florida:      ["Florida B.E.S.T. Standards","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
-  "New York":   ["NY Next Generation Standards","Regents","Common Core Math","Common Core ELA","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
-  Virginia:     ["Virginia SOL","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
-  Alaska:       ["Alaska Content Standards","IB (International Baccalaureate)"],
-  Indiana:      ["Indiana Academic Standards","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
-  Minnesota:    ["Minnesota Academic Standards","IB (International Baccalaureate)","Cambridge IGCSE / A Level"],
-  Oklahoma:     ["Oklahoma Academic Standards","IB (International Baccalaureate)"],
-  Nebraska:     ["Nebraska Academic Standards","IB (International Baccalaureate)"],
+// Subject → which curriculum categories are relevant
+const SUBJECT_CURRICULUM_MAP = {
+  "Mathematics":         ["math"],
+  "Physics":             ["science"],
+  "Chemistry":           ["science"],
+  "Biology":             ["science"],
+  "Computer Science":    ["cs"],
+  "English":             ["ela"],
+  "History":             ["social"],
+  "Geography":           ["social"],
+  "Economics":           ["social"],
+  "Psychology":          ["social"],
+  "Sociology":           ["social"],
+  "Art":                 ["arts"],
+  "Music":               ["arts"],
+  "Physical Education":  ["pe"],
+  "Other":               ["math","science","ela","social","cs","arts","pe"],
+}
+
+// Curricula tagged by category — state overrides layer on top
+const USA_CURRICULA_BY_SUBJECT = {
+  math: {
+    default: ["Common Core Math (CCSS-M)","State Math Standards","IB Mathematics","Cambridge Mathematics"],
+    Alabama:      ["Alabama CCRS — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Alaska:       ["Alaska Content Standards — Mathematics","IB Mathematics"],
+    Arizona:      ["Arizona Academic Standards — Mathematics","IB Mathematics","Cambridge Mathematics"],
+    Arkansas:     ["Arkansas Academic Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    California:   ["California Common Core State Standards — Mathematics","IB Mathematics","Cambridge Mathematics"],
+    Colorado:     ["Colorado Academic Standards (CAS) — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Connecticut:  ["CT Core Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Delaware:     ["Delaware Learning Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    "District of Columbia": ["DC Common Core State Standards — Mathematics","IB Mathematics","Cambridge Mathematics"],
+    Florida:      ["Florida B.E.S.T. Standards — Mathematics","IB Mathematics","Cambridge Mathematics"],
+    Georgia:      ["Georgia Standards of Excellence (GSE) — Mathematics","IB Mathematics","Cambridge Mathematics"],
+    Hawaii:       ["Hawaii Common Core Standards — Mathematics","IB Mathematics","Cambridge Mathematics"],
+    Idaho:        ["Idaho Content Standards — Mathematics","IB Mathematics"],
+    Illinois:     ["Illinois Learning Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Indiana:      ["Indiana Academic Standards — Mathematics","IB Mathematics","Cambridge Mathematics"],
+    Iowa:         ["Iowa Core Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Kansas:       ["Kansas Standards — Mathematics (KSDE, Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Kentucky:     ["Kentucky Academic Standards (KAS) — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Louisiana:    ["Louisiana Student Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Maine:        ["Maine Learning Results — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Maryland:     ["Maryland College & Career Ready Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Massachusetts:["Massachusetts Curriculum Frameworks — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Michigan:     ["Michigan Academic Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Minnesota:    ["Minnesota Academic Standards — Mathematics","IB Mathematics","Cambridge Mathematics"],
+    Mississippi:  ["Mississippi College & Career Ready Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Missouri:     ["Missouri Learning Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Montana:      ["Montana Common Core Standards — Mathematics","IB Mathematics"],
+    Nebraska:     ["Nebraska Academic Standards — Mathematics","IB Mathematics"],
+    Nevada:       ["Nevada Academic Content Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    "New Hampshire":["NH College & Career Ready Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    "New Jersey":  ["NJ Student Learning Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    "New Mexico":  ["NM Common Core / STEMready — Mathematics","IB Mathematics","Cambridge Mathematics"],
+    "New York":    ["NY Next Generation Learning Standards — Mathematics (Common Core-aligned)","Regents — Algebra I / Geometry / Algebra II / Pre-Calculus","IB Mathematics","Cambridge Mathematics"],
+    "North Carolina":["NC Standard Course of Study — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    "North Dakota":["ND Academic Content Standards — Mathematics (Common Core-aligned)","IB Mathematics"],
+    Ohio:         ["Ohio Learning Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Oklahoma:     ["Oklahoma Academic Standards — Mathematics","IB Mathematics"],
+    Oregon:       ["Oregon Academic Content Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Pennsylvania: ["Pennsylvania Core Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    "Rhode Island":["RI Core Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    "South Carolina":["SC College & Career Ready Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    "South Dakota":["SD Content Standards — Mathematics (Common Core-aligned)","IB Mathematics"],
+    Tennessee:    ["Tennessee Academic Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Texas:        ["TEKS — Mathematics (Texas Essential Knowledge & Skills)","IB Mathematics","Cambridge Mathematics"],
+    Utah:         ["Utah Core Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Vermont:      ["Vermont Education Quality Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Virginia:     ["Virginia SOL (Standards of Learning) — Mathematics","IB Mathematics","Cambridge Mathematics"],
+    Washington:   ["Washington State Learning Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    "West Virginia":["WV College & Career Ready Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Wisconsin:    ["Wisconsin Academic Standards — Mathematics (Common Core-aligned)","IB Mathematics","Cambridge Mathematics"],
+    Wyoming:      ["Wyoming Content & Performance Standards — Mathematics (Common Core-aligned)","IB Mathematics"],
+  },
+  science: {
+    default: ["NGSS — Next Generation Science Standards","State Science Standards","IB Sciences (Physics / Chemistry / Biology / ESS)","Cambridge Sciences (IGCSE / A Level)"],
+    Alabama:      ["Alabama CCRS — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Alaska:       ["Alaska Science Standards","IB Sciences"],
+    Arizona:      ["Arizona Science Standards (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Arkansas:     ["Arkansas Academic Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    California:   ["California NGSS (Next Generation Science Standards)","IB Sciences","Cambridge Sciences"],
+    Colorado:     ["Colorado Academic Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Connecticut:  ["CT Core Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Delaware:     ["Delaware Learning Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    "District of Columbia": ["DC NGSS (Next Generation Science Standards)","IB Sciences","Cambridge Sciences"],
+    Florida:      ["Florida B.E.S.T. Standards — Science","IB Sciences","Cambridge Sciences"],
+    Georgia:      ["Georgia Standards of Excellence (GSE) — Science","IB Sciences","Cambridge Sciences"],
+    Hawaii:       ["Hawaii Science Standards (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Idaho:        ["Idaho Content Standards — Science","IB Sciences"],
+    Illinois:     ["Illinois Learning Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Indiana:      ["Indiana Academic Standards — Science","IB Sciences","Cambridge Sciences"],
+    Iowa:         ["Iowa Core Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Kansas:       ["Kansas Standards — Science (NGSS)","IB Sciences","Cambridge Sciences"],
+    Kentucky:     ["Kentucky Academic Standards (KAS) — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Louisiana:    ["Louisiana Student Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Maine:        ["Maine Learning Results — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Maryland:     ["Maryland College & Career Ready Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Massachusetts:["Massachusetts Curriculum Frameworks — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Michigan:     ["Michigan Academic Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Minnesota:    ["Minnesota Academic Standards — Science","IB Sciences","Cambridge Sciences"],
+    Mississippi:  ["Mississippi College & Career Ready Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Missouri:     ["Missouri Learning Standards — Science","IB Sciences","Cambridge Sciences"],
+    Montana:      ["Montana Common Core Standards — Science (NGSS-aligned)","IB Sciences"],
+    Nebraska:     ["Nebraska Academic Standards — Science","IB Sciences"],
+    Nevada:       ["Nevada Academic Content Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    "New Hampshire":["NH College & Career Ready Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    "New Jersey":  ["NJ Student Learning Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    "New Mexico":  ["NM STEM-ready Science Standards (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    "New York":    ["NY Next Generation Learning Standards — Science (NGSS-aligned)","Regents — Physics / Chemistry / Biology / Earth Science","IB Sciences","Cambridge Sciences"],
+    "North Carolina":["NC Standard Course of Study — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    "North Dakota":["ND Academic Content Standards — Science (NGSS-aligned)","IB Sciences"],
+    Ohio:         ["Ohio Learning Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Oklahoma:     ["Oklahoma Academic Standards — Science","IB Sciences"],
+    Oregon:       ["Oregon Academic Content Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Pennsylvania: ["Pennsylvania Core Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    "Rhode Island":["RI Core Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    "South Carolina":["SC College & Career Ready Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    "South Dakota":["SD Content Standards — Science","IB Sciences"],
+    Tennessee:    ["Tennessee Academic Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Texas:        ["TEKS — Science (Texas Essential Knowledge & Skills)","IB Sciences","Cambridge Sciences"],
+    Utah:         ["Utah Core Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Vermont:      ["Vermont Education Quality Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Virginia:     ["Virginia SOL (Standards of Learning) — Science","IB Sciences","Cambridge Sciences"],
+    Washington:   ["Washington State Learning Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    "West Virginia":["WV College & Career Ready Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Wisconsin:    ["Wisconsin Academic Standards — Science (NGSS-aligned)","IB Sciences","Cambridge Sciences"],
+    Wyoming:      ["Wyoming Content & Performance Standards — Science (NGSS-aligned)","IB Sciences"],
+  },
+  ela: {
+    default: ["Common Core ELA (CCSS-ELA)","State ELA Standards","IB Language & Literature","Cambridge English Language"],
+    Alabama:      ["Alabama CCRS — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Alaska:       ["Alaska Content Standards — English Language Arts","IB Language & Literature"],
+    Arizona:      ["Arizona Academic Standards — English Language Arts","IB Language & Literature","Cambridge English"],
+    Arkansas:     ["Arkansas Academic Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    California:   ["California Common Core State Standards — ELA","IB Language & Literature","Cambridge English"],
+    Colorado:     ["Colorado Academic Standards (CAS) — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Connecticut:  ["CT Core Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Delaware:     ["Delaware Learning Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    "District of Columbia": ["DC Common Core State Standards — ELA","IB Language & Literature","Cambridge English"],
+    Florida:      ["Florida B.E.S.T. Standards — English Language Arts","IB Language & Literature","Cambridge English"],
+    Georgia:      ["Georgia Standards of Excellence (GSE) — English Language Arts","IB Language & Literature","Cambridge English"],
+    Hawaii:       ["Hawaii Common Core Standards — ELA","IB Language & Literature","Cambridge English"],
+    Idaho:        ["Idaho Content Standards — English Language Arts","IB Language & Literature"],
+    Illinois:     ["Illinois Learning Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Indiana:      ["Indiana Academic Standards — English Language Arts","IB Language & Literature","Cambridge English"],
+    Iowa:         ["Iowa Core Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Kansas:       ["Kansas Standards — English Language Arts (KSDE, Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Kentucky:     ["Kentucky Academic Standards (KAS) — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Louisiana:    ["Louisiana Student Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Maine:        ["Maine Learning Results — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Maryland:     ["Maryland College & Career Ready Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Massachusetts:["Massachusetts Curriculum Frameworks — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Michigan:     ["Michigan Academic Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Minnesota:    ["Minnesota Academic Standards — English Language Arts","IB Language & Literature","Cambridge English"],
+    Mississippi:  ["Mississippi College & Career Ready Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Missouri:     ["Missouri Learning Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Montana:      ["Montana Common Core Standards — ELA","IB Language & Literature"],
+    Nebraska:     ["Nebraska Academic Standards — English Language Arts","IB Language & Literature"],
+    Nevada:       ["Nevada Academic Content Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    "New Hampshire":["NH College & Career Ready Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    "New Jersey":  ["NJ Student Learning Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    "New Mexico":  ["NM Common Core / STEMready — English Language Arts","IB Language & Literature","Cambridge English"],
+    "New York":    ["NY Next Generation Learning Standards — ELA (Common Core-aligned)","Regents — English Language Arts","IB Language & Literature","Cambridge English"],
+    "North Carolina":["NC Standard Course of Study — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    "North Dakota":["ND Academic Content Standards — English Language Arts (Common Core-aligned)","IB Language & Literature"],
+    Ohio:         ["Ohio Learning Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Oklahoma:     ["Oklahoma Academic Standards — English Language Arts","IB Language & Literature"],
+    Oregon:       ["Oregon Academic Content Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Pennsylvania: ["Pennsylvania Core Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    "Rhode Island":["RI Core Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    "South Carolina":["SC College & Career Ready Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    "South Dakota":["SD Content Standards — English Language Arts (Common Core-aligned)","IB Language & Literature"],
+    Tennessee:    ["Tennessee Academic Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Texas:        ["TEKS — English Language Arts & Reading (Texas Essential Knowledge & Skills)","IB Language & Literature","Cambridge English"],
+    Utah:         ["Utah Core Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Vermont:      ["Vermont Education Quality Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Virginia:     ["Virginia SOL (Standards of Learning) — English","IB Language & Literature","Cambridge English"],
+    Washington:   ["Washington State Learning Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    "West Virginia":["WV College & Career Ready Standards — ELA (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Wisconsin:    ["Wisconsin Academic Standards — English Language Arts (Common Core-aligned)","IB Language & Literature","Cambridge English"],
+    Wyoming:      ["Wyoming Content & Performance Standards — ELA (Common Core-aligned)","IB Language & Literature"],
+  },
+  social: {
+    default: ["State Social Studies Standards","IB Individuals & Societies","IB History / Geography / Economics","Cambridge Humanities"],
+    Alabama:      ["Alabama CCRS — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Alaska:       ["Alaska Content Standards — Social Studies","IB Individuals & Societies"],
+    Arizona:      ["Arizona Academic Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Arkansas:     ["Arkansas Academic Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    California:   ["California History–Social Science Framework","IB Individuals & Societies","Cambridge Humanities"],
+    Colorado:     ["Colorado Academic Standards (CAS) — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Connecticut:  ["CT Social Studies Frameworks","IB Individuals & Societies","Cambridge Humanities"],
+    Delaware:     ["Delaware Learning Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    "District of Columbia": ["DC Social Studies Standards","IB Individuals & Societies","Cambridge Humanities"],
+    Florida:      ["Florida B.E.S.T. Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Georgia:      ["Georgia Standards of Excellence (GSE) — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Hawaii:       ["Hawaii Content and Performance Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Idaho:        ["Idaho Content Standards — Social Studies","IB Individuals & Societies"],
+    Illinois:     ["Illinois Learning Standards — Social Science","IB Individuals & Societies","Cambridge Humanities"],
+    Indiana:      ["Indiana Academic Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Iowa:         ["Iowa Core Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Kansas:       ["Kansas Standards — History, Government & Social Studies (KSDE)","IB Individuals & Societies","Cambridge Humanities"],
+    Kentucky:     ["Kentucky Academic Standards (KAS) — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Louisiana:    ["Louisiana Student Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Maine:        ["Maine Learning Results — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Maryland:     ["Maryland College & Career Ready Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Massachusetts:["Massachusetts Curriculum Frameworks — History & Social Science","IB Individuals & Societies","Cambridge Humanities"],
+    Michigan:     ["Michigan Academic Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Minnesota:    ["Minnesota Academic Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Mississippi:  ["Mississippi College & Career Ready Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Missouri:     ["Missouri Learning Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Montana:      ["Montana Social Studies Content Standards","IB Individuals & Societies"],
+    Nebraska:     ["Nebraska Academic Standards — Social Studies","IB Individuals & Societies"],
+    Nevada:       ["Nevada Academic Content Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    "New Hampshire":["NH College & Career Ready Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    "New Jersey":  ["NJ Student Learning Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    "New Mexico":  ["NM Academic Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    "New York":    ["NY Social Studies Framework","Regents — Global History & Geography / US History & Gov / Economics","IB Individuals & Societies","Cambridge Humanities"],
+    "North Carolina":["NC Standard Course of Study — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    "North Dakota":["ND Academic Content Standards — Social Studies","IB Individuals & Societies"],
+    Ohio:         ["Ohio Learning Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Oklahoma:     ["Oklahoma Academic Standards — Social Studies","IB Individuals & Societies"],
+    Oregon:       ["Oregon Academic Content Standards — Social Sciences","IB Individuals & Societies","Cambridge Humanities"],
+    Pennsylvania: ["Pennsylvania Academic Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    "Rhode Island":["RI Core Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    "South Carolina":["SC College & Career Ready Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    "South Dakota":["SD Content Standards — Social Studies","IB Individuals & Societies"],
+    Tennessee:    ["Tennessee Academic Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Texas:        ["TEKS — Social Studies (Texas Essential Knowledge & Skills)","IB Individuals & Societies","Cambridge Humanities"],
+    Utah:         ["Utah Core Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Vermont:      ["Vermont Education Quality Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Virginia:     ["Virginia SOL (Standards of Learning) — History & Social Science","IB Individuals & Societies","Cambridge Humanities"],
+    Washington:   ["Washington State Learning Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    "West Virginia":["WV College & Career Ready Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Wisconsin:    ["Wisconsin Academic Standards — Social Studies","IB Individuals & Societies","Cambridge Humanities"],
+    Wyoming:      ["Wyoming Content & Performance Standards — Social Studies","IB Individuals & Societies"],
+  },
+  cs: {
+    default: ["State CS / Digital Literacy Standards","CSTA K-12 CS Standards","IB Computer Science","Cambridge Computer Science","AP Computer Science (see AP section)"],
+    Texas:      ["TEKS — Computer Science","IB Computer Science","Cambridge Computer Science"],
+    California: ["California CS Standards","IB Computer Science","Cambridge Computer Science"],
+  },
+  arts: {
+    default: ["State Arts Standards (Visual / Music / Theatre)","IB Visual Arts / Music / Theatre","Cambridge Arts"],
+    Texas:      ["TEKS — Fine Arts","IB Arts","Cambridge Arts"],
+    California: ["California Arts Standards","IB Arts","Cambridge Arts"],
+  },
+  pe: {
+    default: ["State Physical Education Standards","SHAPE America National Standards","IB Sports, Exercise & Health Science"],
+    California: ["California Health Education Standards","California PE Standards","IB Sports, Exercise & Health Science"],
+    Texas:      ["TEKS — Physical Education","IB Sports, Exercise & Health Science"],
+  },
+}
+
+// Get filtered curriculum list for a given state + subject
+function teGetCurriculaForState(state, subjectBlockId) {
+  const subjectEl = document.getElementById(`${subjectBlockId}-subject`)
+  const subject = subjectEl?.value || 'Other'
+  const categories = SUBJECT_CURRICULUM_MAP[subject] || ["math","science","ela","social","cs","arts","pe"]
+  const seen = new Set()
+  const result = []
+  categories.forEach(cat => {
+    const catData = USA_CURRICULA_BY_SUBJECT[cat]
+    if (!catData) return
+    const list = (state && catData[state]) ? catData[state] : catData.default
+    list.forEach(c => { if (!seen.has(c)) { seen.add(c); result.push(c) } })
+  })
+  return result.length ? result : ["State Academic Standards","IB Programme","Cambridge Programme"]
+}
+
+// When subject changes: reset all curricula rows in all state blocks so stale options clear
+function teHandleSubjectChange(id) {
+  const stateBlocks = document.querySelectorAll(`#${id}-usa-states .usa-state-block`)
+  stateBlocks.forEach(block => {
+    const stateId = block.id
+    const currContainer = document.getElementById(`${stateId}-curricula`)
+    if (currContainer) {
+      currContainer.innerHTML = ''
+      // Re-add one fresh row if state is selected
+      const state = block.querySelector('.state-header select')?.value
+      if (state) teAddUSACurriculum(stateId, id)
+    }
+  })
+  // Also reset India national board rows if India is selected (curricula don't change for India but good to clear stale)
 }
 
 function teAddUSACurriculum(stateId, id) {
@@ -1306,7 +1732,7 @@ function teAddUSACurriculum(stateId, id) {
   if (!container) return
   const state = document.querySelector(`#${stateId} .state-header select`)?.value
   const rowId = `${stateId}-uc-${Date.now()}`
-  const list = (state && USA_CURRICULA[state]) ? USA_CURRICULA[state] : USA_CURRICULA.default
+  const list = teGetCurriculaForState(state, id)
   const opts = list.map(c => `<option value="${c}">${c}</option>`).join('')
   const row = document.createElement('div')
   row.id = rowId
@@ -1319,7 +1745,7 @@ function teAddUSACurriculum(stateId, id) {
         </select>
       </div>
       <div class="board-field">
-        <label>Years of experience</label>
+        <label>Years taught</label>
         <input type="number" min="0" max="50" placeholder="e.g. 3" onchange="teBoardBadge('${rowId}')">
       </div>
       <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
@@ -1329,31 +1755,267 @@ function teAddUSACurriculum(stateId, id) {
   container.appendChild(row)
 }
 
-const AP_COURSES = [
-  "AP Calculus AB","AP Calculus BC","AP Statistics",
+const AP_COURSES_BY_SUBJECT = {
+  math:    ["AP Calculus AB","AP Calculus BC","AP Statistics","AP Precalculus"],
+  science: ["AP Physics 1","AP Physics 2","AP Physics C: Mechanics","AP Physics C: E&M","AP Chemistry","AP Biology","AP Environmental Science"],
+  ela:     ["AP English Language & Composition","AP English Literature & Composition","AP Seminar","AP Research","AP Spanish Language","AP French Language","AP Chinese Language","AP German Language","AP Latin"],
+  social:  ["AP US History","AP World History","AP European History","AP US Government & Politics","AP Comparative Government","AP Psychology","AP Human Geography","AP Economics: Microeconomics","AP Economics: Macroeconomics","AP Art History"],
+  cs:      ["AP Computer Science A","AP Computer Science Principles"],
+  arts:    ["AP Art History","AP Music Theory","AP Studio Art: Drawing","AP Studio Art: 2D Design","AP Studio Art: 3D Design"],
+  pe:      ["AP Sports, Exercise & Health Science"],
+}
+
+// All AP courses as fallback
+const AP_COURSES_ALL = [
+  "AP Calculus AB","AP Calculus BC","AP Statistics","AP Precalculus",
   "AP Physics 1","AP Physics 2","AP Physics C: Mechanics","AP Physics C: E&M",
   "AP Chemistry","AP Biology","AP Environmental Science",
   "AP Computer Science A","AP Computer Science Principles",
-  "AP English Language & Composition","AP English Literature & Composition",
-  "AP US History","AP World History","AP European History","AP US Government & Politics","AP Comparative Government","AP Psychology",
+  "AP English Language & Composition","AP English Literature & Composition","AP Seminar","AP Research",
+  "AP US History","AP World History","AP European History","AP US Government & Politics","AP Comparative Government","AP Psychology","AP Human Geography",
   "AP Economics: Microeconomics","AP Economics: Macroeconomics",
   "AP Spanish Language","AP French Language","AP Chinese Language","AP German Language","AP Latin",
-  "AP Art History","AP Music Theory","AP Studio Art",
+  "AP Art History","AP Music Theory","AP Studio Art: Drawing","AP Studio Art: 2D Design","AP Studio Art: 3D Design",
 ]
 
-// US certification by state — generic fallback + state-specific
-const US_CERT_BY_STATE = {
-  default: [
-    "Standard Teaching License",
-    "Provisional / Intern License",
-    "Emergency / Substitute Permit",
-    "Alternative Pathway Certificate",
-  ],
-  California: ["Multiple Subject Credential (K–6)","Single Subject Credential (7–12)","Education Specialist Credential","Preliminary Credential","Clear Credential","Intern Credential","Short-Term Staff Permit (STSP)"],
-  "New York":  ["Initial Certificate","Professional Certificate","Transitional B/C Certificate","Intern Certificate","Teaching Assistant Certificate"],
-  Florida:     ["Temporary Certificate (3yr)","Professional Certificate (5yr)","Statement of Eligibility"],
-  Texas:       ["Standard Teaching Certificate (SBEC)","Probationary Certificate","Emergency Permit","Visiting International Teacher Permit"],
+function teGetAPCourses(id) {
+  const subject = document.getElementById(`${id}-subject`)?.value || 'Other'
+  const categories = SUBJECT_CURRICULUM_MAP[subject] || []
+  if (!categories.length || subject === 'Other') return AP_COURSES_ALL
+  const seen = new Set()
+  const result = []
+  categories.forEach(cat => {
+    const list = AP_COURSES_BY_SUBJECT[cat] || []
+    list.forEach(c => { if (!seen.has(c)) { seen.add(c); result.push(c) } })
+  })
+  return result.length ? result : AP_COURSES_ALL
 }
+
+// ── Teaching license: country → pathways → endpoint license name ─────────────
+const CERT_COUNTRIES = [
+  "United States","United Kingdom","Australia","New Zealand",
+  "Canada","India","Singapore","United Arab Emirates","Other",
+]
+
+// pathway data: { label, endpoint }
+// endpoint is the actual license/cert name that becomes the badge
+const CERT_PATHWAYS = {
+  "United States": {
+    regions: true,
+    pathways: [
+      { label: "Traditional (4yr Education degree + student teaching)",    endpoint: "Standard Teaching License" },
+      { label: "Post-baccalaureate / MAT (subject degree + Master's in Teaching)", endpoint: "Standard Teaching License" },
+      { label: "Alternative Certification (Teach For America, TNTP, district program)", endpoint: "Provisional / Intern Certificate" },
+      { label: "Career changer — Emergency Permit",                        endpoint: "Emergency Teaching Permit" },
+      { label: "Reciprocity (license from another state)",                 endpoint: "Standard Teaching License" },
+    ],
+    // state overrides for endpoint name
+    stateEndpoints: {
+      California:    { "Traditional (4yr Education degree + student teaching)": "Clear Credential (CTC)", "Post-baccalaureate / MAT (subject degree + Master's in Teaching)": "Clear Credential (CTC)", "Alternative Certification (Teach For America, TNTP, district program)": "Intern Credential (CTC)", "Career changer — Emergency Permit": "Short-Term Staff Permit (STSP)", "Reciprocity (license from another state)": "Clear Credential (CTC)" },
+      "New York":    { "Traditional (4yr Education degree + student teaching)": "Professional Certificate (NYSED)", "Post-baccalaureate / MAT (subject degree + Master's in Teaching)": "Professional Certificate (NYSED)", "Alternative Certification (Teach For America, TNTP, district program)": "Transitional B/C Certificate (NYSED)", "Career changer — Emergency Permit": "Initial Certificate (NYSED)", "Reciprocity (license from another state)": "Professional Certificate (NYSED)" },
+      Florida:       { "Traditional (4yr Education degree + student teaching)": "Professional Certificate (FLDOE)", "Post-baccalaureate / MAT (subject degree + Master's in Teaching)": "Professional Certificate (FLDOE)", "Alternative Certification (Teach For America, TNTP, district program)": "Temporary Certificate (FLDOE)", "Career changer — Emergency Permit": "Statement of Eligibility (FLDOE)", "Reciprocity (license from another state)": "Professional Certificate (FLDOE)" },
+      Texas:         { "Traditional (4yr Education degree + student teaching)": "Standard Certificate (SBEC/TEA)", "Post-baccalaureate / MAT (subject degree + Master's in Teaching)": "Standard Certificate (SBEC/TEA)", "Alternative Certification (Teach For America, TNTP, district program)": "Probationary Certificate (SBEC/TEA)", "Career changer — Emergency Permit": "Emergency Permit (SBEC/TEA)", "Reciprocity (license from another state)": "Standard Certificate (SBEC/TEA)" },
+    },
+  },
+  "United Kingdom": {
+    regions: false,
+    pathways: [
+      { label: "PGCE — Postgraduate Certificate in Education",             endpoint: "QTS — Qualified Teacher Status" },
+      { label: "School Direct (school-based, unsalaried)",                 endpoint: "QTS — Qualified Teacher Status" },
+      { label: "School Direct (salaried)",                                 endpoint: "QTS — Qualified Teacher Status" },
+      { label: "Teach First",                                              endpoint: "QTS — Qualified Teacher Status" },
+      { label: "Assessment Only (experienced teachers)",                   endpoint: "QTS — Qualified Teacher Status" },
+      { label: "Undergraduate BEd (4yr)",                                  endpoint: "QTS — Qualified Teacher Status" },
+      { label: "GTCS — Scotland (PGDE or BEd)",                           endpoint: "GTCS Full Registration (Scotland)" },
+      { label: "EWC — Wales (PGCE or BEd)",                               endpoint: "EWC Registration (Wales)" },
+      { label: "GTCNI — Northern Ireland",                                 endpoint: "GTCNI Registration (Northern Ireland)" },
+    ],
+  },
+  "Australia": {
+    regions: true,
+    pathways: [
+      { label: "4yr Bachelor of Education (BEd)",                          endpoint: "Graduate Teacher Registration (AITSL)" },
+      { label: "Dual degree (subject + BEd)",                              endpoint: "Graduate Teacher Registration (AITSL)" },
+      { label: "2yr Master of Teaching (postgrad)",                        endpoint: "Graduate Teacher Registration (AITSL)" },
+      { label: "Teach For Australia (alternative pathway)",                endpoint: "Graduate Teacher Registration (AITSL)" },
+    ],
+    stateEndpoints: {
+      "New South Wales": { default: "NESA Teacher Accreditation" },
+      "Victoria":        { default: "VIT Registration — Victorian Institute of Teaching" },
+      "Queensland":      { default: "QCT Registration — Queensland College of Teachers" },
+      "Western Australia": { default: "TRBWA Registration" },
+      "South Australia": { default: "TRB SA Registration" },
+      "Tasmania":        { default: "TRB Tasmania Registration" },
+      "ACT":             { default: "TQI Registration — Teacher Quality Institute" },
+      "Northern Territory": { default: "TRB NT Registration" },
+    },
+  },
+  "New Zealand": {
+    regions: false,
+    pathways: [
+      { label: "Initial Teacher Education (ITE) — primary (3yr)",          endpoint: "Provisional Teaching Registration (Teaching Council NZ)" },
+      { label: "Initial Teacher Education (ITE) — secondary (1yr PGCE/GradDipTchg)", endpoint: "Provisional Teaching Registration (Teaching Council NZ)" },
+      { label: "Teach First NZ (alternative pathway)",                     endpoint: "Provisional Teaching Registration (Teaching Council NZ)" },
+      { label: "Overseas-trained teacher recognition",                     endpoint: "Provisional Teaching Registration (Teaching Council NZ)" },
+    ],
+  },
+  "Canada": {
+    regions: true,
+    pathways: [
+      { label: "Concurrent BEd (4–5yr, subject + education combined)",     endpoint: "Provincial Teaching Certificate" },
+      { label: "Consecutive BEd (subject degree + 1–2yr BEd after)",       endpoint: "Provincial Teaching Certificate" },
+      { label: "Master of Teaching (postgrad route)",                      endpoint: "Provincial Teaching Certificate" },
+      { label: "International teacher recognition",                        endpoint: "Provincial Teaching Certificate" },
+    ],
+    stateEndpoints: {
+      "Ontario":             { default: "Ontario Certificate of Qualification (OCQ)" },
+      "British Columbia":    { default: "BC Teacher Certificate (BCCT)" },
+      "Alberta":             { default: "Alberta Teaching Certificate (ATA)" },
+      "Quebec":              { default: "Brevet d'enseignement (MEES)" },
+      "Nova Scotia":         { default: "NS Teaching Certificate" },
+      "Manitoba":            { default: "Manitoba Teaching Certificate" },
+      "New Brunswick":       { default: "NB Teaching Certificate" },
+      "Saskatchewan":        { default: "SK Professional A Certificate" },
+      "Newfoundland & Labrador": { default: "NL Teaching Certificate" },
+      "Prince Edward Island": { default: "PEI Teaching Certificate" },
+      "NWT / Nunavut / Yukon": { default: "Territorial Teaching Certificate" },
+    },
+  },
+  "India": {
+    regions: false,
+    pathways: [
+      { label: "B.Ed — Bachelor of Education (2yr, after bachelor's degree)", endpoint: "B.Ed Certificate + TET Clearance" },
+      { label: "Integrated B.Ed (4yr — subject + teaching combined)",       endpoint: "B.Ed Certificate + TET Clearance" },
+      { label: "D.El.Ed / BTC — Diploma in Elementary Education (2yr)",     endpoint: "D.El.Ed Certificate + TET Clearance" },
+      { label: "M.Ed — Master of Education",                               endpoint: "M.Ed + TET Clearance" },
+    ],
+  },
+  "Singapore": {
+    regions: false,
+    pathways: [
+      { label: "PGDE — Postgraduate Diploma in Education (NIE, 1yr)",       endpoint: "MOE Singapore Teacher Appointment" },
+      { label: "BEd / BSc with Education (NIE/NTU, 4yr)",                  endpoint: "MOE Singapore Teacher Appointment" },
+    ],
+  },
+  "United Arab Emirates": {
+    regions: false,
+    pathways: [
+      { label: "MOE UAE recognition of foreign teaching qualification",     endpoint: "UAE MOE Teaching Permit" },
+      { label: "ADEK teacher permit (Abu Dhabi private schools)",           endpoint: "ADEK Teaching Permit" },
+      { label: "KHDA teacher permit (Dubai private schools)",               endpoint: "KHDA Teaching Permit" },
+    ],
+  },
+  "Other": {
+    regions: false,
+    pathways: [
+      { label: "University degree in Education",                            endpoint: "National Teaching License / Certificate" },
+      { label: "Postgraduate teaching diploma",                             endpoint: "National Teaching License / Certificate" },
+      { label: "Alternative / government-approved pathway",                 endpoint: "National Teaching License / Certificate" },
+    ],
+  },
+}
+
+const CERT_REGIONS = {
+  "United States": ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"],
+  "Australia":     ["New South Wales","Victoria","Queensland","Western Australia","South Australia","Tasmania","ACT","Northern Territory"],
+  "Canada":        ["Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland & Labrador","Nova Scotia","Ontario","Prince Edward Island","Quebec","Saskatchewan","NWT / Nunavut / Yukon"],
+}
+
+function teCertEndpoint(country, region, pathway) {
+  const data = CERT_PATHWAYS[country]
+  if (!data) return pathway
+  // check state-specific override
+  const stateMap = data.stateEndpoints?.[region]
+  if (stateMap) return stateMap[pathway] || stateMap.default || data.pathways.find(p => p.label === pathway)?.endpoint || pathway
+  return data.pathways.find(p => p.label === pathway)?.endpoint || pathway
+}
+
+function teAddCertRow() {
+  const container = document.getElementById('cert-rows')
+  if (!container) return
+  const rowId = `cert-${Date.now()}`
+  const countryOpts = CERT_COUNTRIES.map(c => `<option value="${c}">${c}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.className = 'cert-entry'
+  row.innerHTML = `
+    <div class="board-row" style="grid-template-columns:1fr 1fr 1fr 26px;align-items:end">
+      <div class="board-field">
+        <label>Country</label>
+        <select onchange="teUpdateCertPathways('${rowId}')">
+          <option value="">Select country…</option>${countryOpts}
+        </select>
+      </div>
+      <div class="board-field" id="${rowId}-region-wrap" style="display:none">
+        <label>State / Province</label>
+        <select id="${rowId}-region" onchange="teUpdateCertBadge('${rowId}')">
+          <option value="">Select…</option>
+        </select>
+      </div>
+      <div class="board-field" id="${rowId}-pathway-wrap" style="display:none">
+        <label>Qualification pathway</label>
+        <select id="${rowId}-pathway" onchange="teUpdateCertBadge('${rowId}')">
+          <option value="">Select pathway…</option>
+        </select>
+      </div>
+      <button type="button" class="remove-board" style="align-self:flex-end" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
+    </div>
+    <div class="cert-badge" id="${rowId}-badge"></div>
+  `
+  container.appendChild(row)
+}
+
+function teUpdateCertPathways(rowId) {
+  const row = document.getElementById(rowId)
+  if (!row) return
+  const country = row.querySelector('select').value
+  const data = CERT_PATHWAYS[country]
+  if (!data) return
+
+  // region
+  const regionWrap = document.getElementById(`${rowId}-region-wrap`)
+  const regionSel  = document.getElementById(`${rowId}-region`)
+  if (data.regions && CERT_REGIONS[country]) {
+    regionWrap.style.display = ''
+    regionSel.innerHTML = `<option value="">Select…</option>` +
+      CERT_REGIONS[country].map(r => `<option value="${r}">${r}</option>`).join('')
+  } else {
+    regionWrap.style.display = 'none'
+  }
+
+  // pathway — always show after country selected
+  const pathwayWrap = document.getElementById(`${rowId}-pathway-wrap`)
+  const pathwaySel  = document.getElementById(`${rowId}-pathway`)
+  pathwayWrap.style.display = ''
+  pathwaySel.innerHTML = `<option value="">Select pathway…</option>` +
+    data.pathways.map(p => `<option value="${p.label}">${p.label}</option>`).join('')
+
+  // clear badge
+  const badge = document.getElementById(`${rowId}-badge`)
+  if (badge) { badge.classList.remove('visible'); badge.innerHTML = '' }
+}
+
+function teUpdateCertBadge(rowId) {
+  const row = document.getElementById(rowId)
+  if (!row) return
+  const country  = row.querySelector('select').value
+  const region   = document.getElementById(`${rowId}-region`)?.value || ''
+  const pathway  = document.getElementById(`${rowId}-pathway`)?.value || ''
+  const badge    = document.getElementById(`${rowId}-badge`)
+  if (!badge) return
+  if (country && pathway) {
+    const endpoint = teCertEndpoint(country, region, pathway)
+    badge.classList.add('visible')
+    badge.innerHTML = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>${endpoint}</span>
+    `
+  } else {
+    badge.classList.remove('visible')
+    badge.innerHTML = ''
+  }
+}
+
 
 function teToggleAP(id) {
   const on = document.getElementById(`${id}-ap-toggle`).checked
@@ -1366,7 +2028,8 @@ function teAddAPCourse(id) {
   const container = document.getElementById(`${id}-ap-courses`)
   if (!container) return
   const rowId = `${id}-ap-${Date.now()}`
-  const opts = AP_COURSES.map(c => `<option value="${c}">${c}</option>`).join('')
+  const courses = teGetAPCourses(id)
+  const opts = courses.map(c => `<option value="${c}">${c}</option>`).join('')
   const row = document.createElement('div')
   row.id = rowId
   row.innerHTML = `
@@ -1388,59 +2051,96 @@ function teAddAPCourse(id) {
   container.appendChild(row)
 }
 
-function teToggleCert(id) {
-  const on = document.getElementById(`${id}-cert-toggle`).checked
-  teShow(`${id}-cert-body`, on)
-  if (on && !document.getElementById(`${id}-cert-rows`).children.length) teAddCertRow(id)
-  if (!on) document.getElementById(`${id}-cert-rows`).innerHTML = ''
-}
+// ── Subject competency exams — major national exams only, one per country/system
+const COMPETENCY_EXAMS_ALL = [
+  "Praxis — USA",
+  "CTET — India",
+  "UGC NET — India",
+  "State TET — India",
+  "QTS Skills Tests — UK",
+  "LANTITE — Australia",
+  "Ontario Teacher Qualifying Test — Canada",
+  "Other",
+]
 
-function teAddCertRow(id) {
-  const container = document.getElementById(`${id}-cert-rows`)
+const EXAM_SUBJECTS = [
+  "Mathematics","Physics","Chemistry","Biology","Computer Science",
+  "English / ELA","History","Geography","Economics","Psychology",
+  "Sociology","Art","Music","Physical Education","Foreign Language","Other",
+]
+
+function teAddExamRow() {
+  const container = document.getElementById('exam-rows')
   if (!container) return
-  // Figure out which state(s) the tutor picked — use first one for cert list
-  const firstStateSel = document.querySelector(`#${id}-usa-states .state-header select`)
-  const state = firstStateSel?.value || ''
-  const list = US_CERT_BY_STATE[state] || US_CERT_BY_STATE.default
-  const rowId = `${id}-cert-${Date.now()}`
-  const stateOpts = TE_DATA['USA'].states.map(s => `<option value="${s}"${s===state?' selected':''}>${s}</option>`).join('')
-  const certOpts = list.map(c => `<option value="${c}">${c}</option>`).join('')
+  const rowId = `exam-${Date.now()}`
+  const examOpts = COMPETENCY_EXAMS_ALL.map(e => `<option value="${e}">${e}</option>`).join('')
+  const subjectOpts = EXAM_SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('')
   const row = document.createElement('div')
   row.id = rowId
+  row.style.marginBottom = '10px'
   row.innerHTML = `
-    <div class="board-row" style="grid-template-columns:120px 1fr 26px">
+    <div class="board-row" style="grid-template-columns:1fr 1fr 26px;align-items:end">
       <div class="board-field">
-        <label>Issuing state</label>
-        <select onchange="teUpdateCertOptions('${rowId}')">
-          <option value="">Select…</option>${stateOpts}
+        <label>Exam / Test</label>
+        <select id="${rowId}-exam" onchange="teExamBadge('${rowId}')">
+          <option value="">Select exam…</option>${examOpts}
         </select>
       </div>
       <div class="board-field">
-        <label>Certificate type</label>
-        <select id="${rowId}-type">
-          <option value="">Select state first…</option>${certOpts}
+        <label>Subject area</label>
+        <select id="${rowId}-subject" onchange="teExamBadge('${rowId}')">
+          <option value="">Select…</option>${subjectOpts}
         </select>
       </div>
       <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
     </div>
+    <div class="board-badge" id="${rowId}-badge"></div>
   `
   container.appendChild(row)
 }
 
-function teUpdateCertOptions(rowId) {
-  const row = document.getElementById(rowId)
-  if (!row) return
-  const state = row.querySelector('select')?.value
-  const list = US_CERT_BY_STATE[state] || US_CERT_BY_STATE.default
-  const typeSel = document.getElementById(`${rowId}-type`)
-  if (!typeSel) return
-  typeSel.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join('')
+function teExamBadge(rowId) {
+  const exam    = document.getElementById(`${rowId}-exam`)?.value
+  const subject = document.getElementById(`${rowId}-subject`)?.value
+  const badge   = document.getElementById(`${rowId}-badge`)
+  if (!badge) return
+  if (exam && subject) {
+    badge.classList.add('visible')
+    badge.innerHTML = `✦ <em>${exam}</em> · <em>${subject}</em>`
+  } else {
+    badge.classList.remove('visible')
+    badge.innerHTML = ''
+  }
+}
+
+// India national curricula filtered by subject
+const INDIA_CURRICULA_BY_SUBJECT = {
+  math:    ["CBSE — Central Board of Secondary Education","ICSE — Indian Certificate of Secondary Education (Grade X)","ISC — Indian School Certificate (Grade XII)","NIOS — National Institute of Open Schooling","IB PYP / MYP / DP","Cambridge IGCSE / O Level","Cambridge AS & A Level"],
+  science: ["CBSE — Central Board of Secondary Education","ICSE — Indian Certificate of Secondary Education (Grade X)","ISC — Indian School Certificate (Grade XII)","NIOS — National Institute of Open Schooling","IB PYP / MYP / DP","Cambridge IGCSE / O Level","Cambridge AS & A Level"],
+  ela:     ["CBSE — Central Board of Secondary Education","ICSE — Indian Certificate of Secondary Education (Grade X)","ISC — Indian School Certificate (Grade XII)","NIOS — National Institute of Open Schooling","IB PYP / MYP / DP","Cambridge IGCSE / O Level","Cambridge AS & A Level"],
+  social:  ["CBSE — Central Board of Secondary Education","ICSE — Indian Certificate of Secondary Education (Grade X)","ISC — Indian School Certificate (Grade XII)","NIOS — National Institute of Open Schooling","IB PYP / MYP / DP","Cambridge IGCSE / O Level","Cambridge AS & A Level"],
+  cs:      ["CBSE — Central Board of Secondary Education","ISC — Indian School Certificate (Grade XII)","IB PYP / MYP / DP","Cambridge IGCSE / O Level","Cambridge AS & A Level"],
+  arts:    ["CBSE — Central Board of Secondary Education","ICSE — Indian Certificate of Secondary Education (Grade X)","NIOS — National Institute of Open Schooling","IB PYP / MYP / DP"],
+  pe:      ["CBSE — Central Board of Secondary Education","NIOS — National Institute of Open Schooling","IB PYP / MYP / DP"],
+}
+
+function teGetIndiaCurricula(blockId) {
+  const subject = document.getElementById(`${blockId}-subject`)?.value || 'Other'
+  const categories = SUBJECT_CURRICULUM_MAP[subject] || Object.keys(INDIA_CURRICULA_BY_SUBJECT)
+  const seen = new Set()
+  const result = []
+  categories.forEach(cat => {
+    const list = INDIA_CURRICULA_BY_SUBJECT[cat] || []
+    list.forEach(c => { if (!seen.has(c)) { seen.add(c); result.push(c) } })
+  })
+  return result.length ? result : TE_DATA['India'].nationalCurricula
 }
 
 function teAddNationalBoard(id) {
   const container = document.getElementById(`${id}-national-boards`)
   const rowId = `${id}-nb-${Date.now()}`
-  const opts = TE_DATA['India'].nationalCurricula.map(c => `<option value="${c}">${c}</option>`).join('')
+  const curricula = teGetIndiaCurricula(id)
+  const opts = curricula.map(c => `<option value="${c}">${c}</option>`).join('')
   const row = document.createElement('div')
   row.id = rowId
   row.innerHTML = `
@@ -1452,7 +2152,7 @@ function teAddNationalBoard(id) {
         </select>
       </div>
       <div class="board-field">
-        <label>Years of experience</label>
+        <label>Years taught</label>
         <input type="number" min="0" max="50" placeholder="e.g. 3" onchange="teBoardBadge('${rowId}')">
       </div>
       <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove(); teCheckIndiaCurricula('${id}')" title="Remove">×</button>
@@ -1503,14 +2203,6 @@ function teBoardBadge(rowId) {
     badge.classList.remove('visible')
   }
 }
-function teCheckIndiaCurricula(id) {
-  const hasNational = document.getElementById(`${id}-national-boards`)?.children.length > 0
-  const hasStateNational = document.getElementById(`${id}-state-boards-national`)?.children.length > 0
-  const hasStateNoNational = document.getElementById(`${id}-state-boards-nonational`)?.children.length > 0
-  const hasAny = hasNational || hasStateNational || hasStateNoNational
-  teShow(`${id}-no-curricula-warning`, !hasAny)
-}
-
 function teCheckIndiaCurricula(id) {
   const hasNational = document.getElementById(`${id}-national-boards`)?.children.length > 0
   const hasStateNational = document.getElementById(`${id}-state-boards-national`)?.children.length > 0
@@ -1633,6 +2325,1842 @@ function teAddCambridgeProgramme(id) {
     <div class="board-badge" id="${rowId}-badge"></div>
   `
   container.appendChild(row)
+}
+
+// ── Other Teaching Experience ─────────────────────────────────────────────────
+const OTHER_EXP_ROLES = [
+  "Teaching Assistant (TA) — K-12",
+  "Teaching Assistant (TA) — University",
+  "Student Teaching / Practicum",
+  "Substitute Teacher",
+  "Paraprofessional / Instructional Aide",
+  "Homeschool Educator",
+  "Corporate / Workplace Trainer",
+  "Volunteer / Community Educator",
+  "Other",
+]
+
+const GRADE_LEVELS = [
+  "Pre-K / Kindergarten","Grades 1–3","Grades 4–5","Grades 6–8 (Middle School)",
+  "Grades 9–12 (High School)","Mixed K–12","Post-secondary","All levels",
+]
+
+const COMMON_SUBJECTS = [
+  "Mathematics","Physics","Chemistry","Biology","Computer Science",
+  "English / ELA","History / Social Studies","Geography","Economics",
+  "Art","Music","Physical Education","Special Education","Multiple subjects","Other",
+]
+
+function teAddOtherExp() {
+  const container = document.getElementById('other-exp-rows')
+  if (!container) return
+  const rowId = `oexp-${Date.now()}`
+  const roleOpts  = OTHER_EXP_ROLES.map(r  => `<option value="${r}">${r}</option>`).join('')
+  const gradeOpts = GRADE_LEVELS.map(g    => `<option value="${g}">${g}</option>`).join('')
+  const subjOpts  = COMMON_SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.innerHTML = `
+    <div class="board-row" style="grid-template-columns:1fr 1fr 1fr 1fr 26px;align-items:end">
+      <div class="board-field">
+        <label>Role</label>
+        <select onchange="teOtherExpBadge('${rowId}')">
+          <option value="">Select role…</option>${roleOpts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Subject</label>
+        <select onchange="teOtherExpBadge('${rowId}')">
+          <option value="">Select…</option>${subjOpts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Grade level</label>
+        <select onchange="teOtherExpBadge('${rowId}')">
+          <option value="">Select…</option>${gradeOpts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Years</label>
+        <input type="number" min="0" max="50" placeholder="e.g. 2" onchange="teOtherExpBadge('${rowId}')">
+      </div>
+      <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
+    </div>
+    <div class="board-row" style="grid-template-columns:1fr 1fr 26px;align-items:end;margin-top:-8px">
+      <div class="board-field">
+        <label>Country</label>
+        <select id="${rowId}-country" onchange="teUpdateInstDatalist('${rowId}-inst-list', this.value); teOtherExpBadge('${rowId}')">
+          <option value="">Select…</option>
+          <option value="United States">United States</option>
+          <option value="India">India</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Institution / Organisation <span style="font-weight:400;opacity:0.6">(optional)</span></label>
+        <input type="text" id="${rowId}-inst" placeholder="Type to search…" list="${rowId}-inst-list" oninput="teOtherExpBadge('${rowId}')">
+        <datalist id="${rowId}-inst-list"></datalist>
+      </div>
+      <div></div>
+    </div>
+    <div class="board-badge" id="${rowId}-badge"></div>
+  `
+  container.appendChild(row)
+}
+
+function teOtherExpBadge(rowId) {
+  const row    = document.getElementById(rowId)
+  if (!row) return
+  const sels   = row.querySelectorAll('.board-row select')
+  const role   = sels[0]?.value
+  const subj   = sels[1]?.value
+  const grade  = sels[2]?.value
+  const yrs    = row.querySelector('.board-row input')?.value
+  const inst   = document.getElementById(`${rowId}-inst`)?.value
+  const badge  = document.getElementById(`${rowId}-badge`)
+  if (!badge) return
+  if (role && subj) {
+    badge.classList.add('visible')
+    let text = `✦ <em>${role}</em> · <em>${subj}</em>`
+    if (grade) text += ` · ${grade}`
+    if (yrs && parseInt(yrs) > 0) text += ` · <em>${yrs} yr${yrs==1?'':'s'}</em>`
+    if (inst) text += ` · ${inst}`
+    badge.innerHTML = text
+  } else {
+    badge.classList.remove('visible')
+    badge.innerHTML = ''
+  }
+}
+
+// ── College / University Teaching ────────────────────────────────────────────
+const COLLEGE_ROLES = [
+  "Adjunct Instructor / Lecturer",
+  "Graduate Teaching Fellow",
+  "Graduate Teaching Assistant",
+  "Visiting Instructor",
+  "Full-time Lecturer",
+  "Assistant Professor",
+  "Other",
+]
+
+function teAddCollegeExp() {
+  const container = document.getElementById('college-exp-rows')
+  if (!container) return
+  const rowId = `cexp-${Date.now()}`
+  const roleOpts = COLLEGE_ROLES.map(r => `<option value="${r}">${r}</option>`).join('')
+  const subjOpts = COMMON_SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.innerHTML = `
+    <div class="board-row" style="grid-template-columns:1fr 1fr 1fr 26px;align-items:end">
+      <div class="board-field">
+        <label>Role</label>
+        <select onchange="teCollegeExpBadge('${rowId}')">
+          <option value="">Select role…</option>${roleOpts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Subject / Course area</label>
+        <select onchange="teCollegeExpBadge('${rowId}')">
+          <option value="">Select…</option>${subjOpts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Years</label>
+        <input type="number" min="0" max="50" placeholder="e.g. 3" onchange="teCollegeExpBadge('${rowId}')">
+      </div>
+      <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
+    </div>
+    <div class="board-row" style="grid-template-columns:1fr 1fr 26px;align-items:end;margin-top:-8px">
+      <div class="board-field">
+        <label>Country</label>
+        <select id="${rowId}-country" onchange="teUpdateInstDatalist('${rowId}-inst-list', this.value); teCollegeExpBadge('${rowId}')">
+          <option value="">Select…</option>
+          <option value="United States">United States</option>
+          <option value="India">India</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Institution <span style="font-weight:400;opacity:0.6">(optional)</span></label>
+        <input type="text" id="${rowId}-inst" placeholder="Type to search…" list="${rowId}-inst-list" oninput="teCollegeExpBadge('${rowId}')">
+        <datalist id="${rowId}-inst-list"></datalist>
+      </div>
+      <div></div>
+    </div>
+    <div class="board-badge" id="${rowId}-badge"></div>
+  `
+  container.appendChild(row)
+}
+
+function teCollegeExpBadge(rowId) {
+  const row   = document.getElementById(rowId)
+  if (!row) return
+  const sels  = row.querySelectorAll('.board-row select')
+  const role  = sels[0]?.value
+  const subj  = sels[1]?.value
+  const yrs   = row.querySelector('.board-row input')?.value
+  const inst  = document.getElementById(`${rowId}-inst`)?.value
+  const badge = document.getElementById(`${rowId}-badge`)
+  if (!badge) return
+  if (role && subj) {
+    badge.classList.add('visible')
+    let text = `✦ <em>${role}</em> · <em>${subj}</em>`
+    if (yrs && parseInt(yrs) > 0) text += ` · <em>${yrs} yr${yrs==1?'':'s'}</em>`
+    if (inst) text += ` · ${inst}`
+    badge.innerHTML = text
+  } else {
+    badge.classList.remove('visible')
+    badge.innerHTML = ''
+  }
+}
+
+// ── Tutoring & Test Prep ──────────────────────────────────────────────────────
+const TUTOR_PLATFORMS = [
+  "Independent / Private",
+  "Wyzant","Preply","Varsity Tutors","Tutor.com","Chegg Tutors",
+  "Superprof","TutorMe","Club Z","Skooli","Brainfuse",
+  "Princeton Review","Kaplan","Kumon","Sylvan Learning","Huntington Learning",
+  "Revolution Prep","ArborBridge","Other platform / organisation",
+]
+
+const TUTOR_TYPES = [
+  "Academic tutoring — K-12",
+  "Academic tutoring — College / University",
+  "Test prep — SAT / ACT",
+  "Test prep — GRE / GMAT / LSAT / MCAT",
+  "Test prep — AP Exams",
+  "Test prep — IB Exams",
+  "Test prep — IELTS / TOEFL / Duolingo English",
+  "Test prep — India (JEE / NEET / UPSC / GATE / CAT)",
+  "Test prep — UK (11+ / GCSE / A-Level)",
+  "Language tutoring",
+  "Music / Arts instruction",
+  "Coding / Programming",
+  "Other",
+]
+
+function teAddTutorExp() {
+  const container = document.getElementById('tutor-exp-rows')
+  if (!container) return
+  const rowId = `texp-${Date.now()}`
+  const typeOpts    = TUTOR_TYPES.map(t => `<option value="${t}">${t}</option>`).join('')
+  const subjOpts    = COMMON_SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('')
+  const platformOpts = TUTOR_PLATFORMS.map(p => `<option value="${p}">${p}</option>`).join('')
+  const row = document.createElement('div')
+  row.id = rowId
+  row.innerHTML = `
+    <div class="board-row" style="grid-template-columns:1fr 1fr 1fr 26px;align-items:end">
+      <div class="board-field">
+        <label>Type</label>
+        <select onchange="teTutorExpBadge('${rowId}')">
+          <option value="">Select type…</option>${typeOpts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Subject</label>
+        <select onchange="teTutorExpBadge('${rowId}')">
+          <option value="">Select…</option>${subjOpts}
+        </select>
+      </div>
+      <div class="board-field">
+        <label>Years</label>
+        <input type="number" min="0" max="50" placeholder="e.g. 4" onchange="teTutorExpBadge('${rowId}')">
+      </div>
+      <button type="button" class="remove-board" onclick="document.getElementById('${rowId}').remove()" title="Remove">×</button>
+    </div>
+    <div class="board-field" style="margin:8px 0 4px">
+      <label>Platforms / Organisations <span style="font-weight:400;color:#aac">(select all that apply)</span></label>
+      <div class="platform-multiselect" id="${rowId}-platforms">${TUTOR_PLATFORMS.map(p => `
+        <label class="platform-chip">
+          <input type="checkbox" value="${p}" onchange="teTutorExpBadge('${rowId}')">
+          <span>${p}</span>
+        </label>`).join('')}
+      </div>
+    </div>
+    <div class="board-badge" id="${rowId}-badge"></div>
+  `
+  container.appendChild(row)
+}
+
+function teTutorExpBadge(rowId) {
+  const row     = document.getElementById(rowId)
+  if (!row) return
+  const sels    = row.querySelectorAll('.board-row select')
+  const type    = sels[0]?.value
+  const subj    = sels[1]?.value
+  const yrs     = row.querySelector('.board-row input')?.value
+  const checked = [...row.querySelectorAll('.platform-chip input:checked')].map(c => c.value)
+  const badge   = document.getElementById(`${rowId}-badge`)
+  if (!badge) return
+  if (type && subj) {
+    badge.classList.add('visible')
+    let text = `✦ <em>${type}</em> · <em>${subj}</em>`
+    if (yrs && parseInt(yrs) > 0) text += ` · <em>${yrs} yr${yrs==1?'':'s'}</em>`
+    if (checked.length) text += ` · ${checked.join(', ')}`
+    badge.innerHTML = text
+  } else {
+    badge.classList.remove('visible')
+    badge.innerHTML = ''
+  }
+}
+
+const US_INSTITUTIONS = [
+  "Agnes Scott College",
+  "Akron Public Schools",
+  "Alabama A&M University",
+  "Alabama State University",
+  "Alaska Pacific University",
+  "Albany City School District",
+  "Albany State University",
+  "Albuquerque Public Schools",
+  "Alcorn State University",
+  "Alexandria City Public Schools",
+  "Alfred University",
+  "Allegheny College",
+  "Allentown School District",
+  "Alpine School District",
+  "American University",
+  "Amherst College",
+  "Anchorage School District",
+  "Andover Academy",
+  "Ann Arbor Public Schools",
+  "Anne Arundel County Schools",
+  "Anoka-Hennepin School District",
+  "Appalachian State University",
+  "Arcadia High School",
+  "Arcadia University",
+  "Arizona Christian University",
+  "Arizona State University",
+  "Arkansas State University",
+  "Arkansas Tech University",
+  "Arlington Public Schools",
+  "Assumption University",
+  "Atlanta Public Schools",
+  "Auburn University",
+  "Augsburg University",
+  "Augusta University",
+  "Augustana College",
+  "Augustana College (IL)",
+  "Aurora East School District",
+  "Aurora Public Schools",
+  "BASIS Charter Schools",
+  "BASIS Phoenix",
+  "BASIS Scottsdale (AZ)",
+  "BASIS Tucson",
+  "Ball State University",
+  "Baltimore City Public Schools",
+  "Baltimore County Public Schools",
+  "Barnard College",
+  "Bates College",
+  "Baton Rouge Unified School District",
+  "Bay Path University",
+  "Baylor University",
+  "Beaverton School District",
+  "Bellevue High School",
+  "Bellevue Public Schools",
+  "Bellevue School District",
+  "Belmont Abbey College",
+  "Belmont University",
+  "Beloit College",
+  "Bend-La Pine Schools",
+  "Benedictine College",
+  "Bennett College",
+  "Berea College",
+  "Berry College",
+  "Bethany College (WV)",
+  "Bethesda-Chevy Chase High School",
+  "Bethlehem Area School District",
+  "Bethune-Cookman University",
+  "Birmingham City Schools",
+  "Birmingham-Southern College",
+  "Bloomsburg University",
+  "Boise State University",
+  "Boston College",
+  "Boston Public Schools",
+  "Boston University",
+  "Bowdoin College",
+  "Bowie State University",
+  "Bowling Green State University",
+  "Bradley University",
+  "Brandeis University",
+  "Brearley School (NYC)",
+  "Brentwood School (LA)",
+  "Bridgeport Public Schools",
+  "Brigham Young University",
+  "Bronx High School of Science (NYC)",
+  "Brooklyn Technical High School (NYC)",
+  "Broward County Public Schools",
+  "Brown University",
+  "Brunswick School",
+  "Bryant University",
+  "Bryn Mawr College",
+  "Bucknell University",
+  "Buffalo Public Schools",
+  "Bush School (Seattle)",
+  "Butler University",
+  "CUNY Baruch College",
+  "CUNY Brooklyn College",
+  "CUNY City College",
+  "CUNY Hunter College",
+  "CUNY John Jay College",
+  "CUNY Lehman College",
+  "CUNY Queens College",
+  "CUNY Staten Island",
+  "Cabrini University",
+  "Caddo Parish Schools",
+  "Cal Poly San Luis Obispo",
+  "Calcasieu Parish Schools",
+  "California State University, Fullerton",
+  "California State University, Long Beach",
+  "California State University, Los Angeles",
+  "California State University, Northridge",
+  "California University of Pennsylvania",
+  "Caltech",
+  "Camden City School District",
+  "Carleton College",
+  "Carlow University",
+  "Carnegie Mellon University",
+  "Carroll College",
+  "Carroll University",
+  "Carthage College",
+  "Case Western Reserve University",
+  "Catholic University of America",
+  "Cedar Rapids Community School District",
+  "Central Michigan University",
+  "Central Washington University",
+  "Centre College",
+  "Chaminade University",
+  "Chandler Unified School District",
+  "Chapin School (NYC)",
+  "Chapman University",
+  "Charleston County School District",
+  "Charleston County Schools",
+  "Charlotte-Mecklenburg Schools",
+  "Chatham University",
+  "Chattanooga - Hamilton County Schools",
+  "Cherry Creek School District",
+  "Chesterfield County Public Schools",
+  "Chestnut Hill College",
+  "Cheyney University",
+  "Chicago Public Schools",
+  "Choate Rosemary Hall",
+  "Christopher Newport University",
+  "Cincinnati Public Schools",
+  "Claremont McKenna College",
+  "Clarion University",
+  "Clark Atlanta University",
+  "Clark County School District (Las Vegas)",
+  "Clark University",
+  "Clarke University",
+  "Clarkson University",
+  "Clayton County Public Schools",
+  "Clemson University",
+  "Cleveland Metropolitan School District",
+  "Coastal Carolina University",
+  "Cobb County School District",
+  "Colby College",
+  "Colgate University",
+  "College of Charleston",
+  "College of Wooster",
+  "Colorado College",
+  "Colorado School of Mines",
+  "Colorado Springs School District",
+  "Colorado State University",
+  "Columbia - Richland School District",
+  "Columbia Grammar and Preparatory School",
+  "Columbia Public Schools (SC)",
+  "Columbia University",
+  "Columbus City Schools",
+  "Columbus State University",
+  "Concord Academy",
+  "Concordia College",
+  "Connecticut College",
+  "Converse College",
+  "Coppin State University",
+  "Cornell College",
+  "Cornell University",
+  "Cranston Public Schools",
+  "Creighton University",
+  "Cupertino High School",
+  "Dalton School (NYC)",
+  "Dana Hall School",
+  "Dartmouth College",
+  "Davenport Community Schools",
+  "Davidson College",
+  "Davis & Elkins College",
+  "Davis School District",
+  "Dayton Public Schools",
+  "DeKalb County School District",
+  "DePaul University",
+  "DePauw University",
+  "Dearborn Public Schools",
+  "Deerfield Academy",
+  "Delaware State University",
+  "Delta State University",
+  "Denison University",
+  "Denver Public Schools",
+  "Des Moines Public Schools",
+  "Desoto County Schools",
+  "Detroit Public Schools Community District",
+  "Dickinson College",
+  "Dickinson State University",
+  "Dillard University",
+  "Dixie State University",
+  "Doane University",
+  "Drake University",
+  "Drew University",
+  "Drexel University",
+  "Drury University",
+  "Duke University",
+  "Duquesne University",
+  "Durham Public Schools",
+  "Duval County Public Schools",
+  "Earlham College",
+  "East Carolina University",
+  "East St. Louis School District",
+  "East Stroudsburg University",
+  "East Tennessee State University",
+  "Eastern Kentucky University",
+  "Eastern Michigan University",
+  "Eastern University",
+  "Eastern Washington University",
+  "Eau Claire Area School District",
+  "Eckerd College",
+  "Edinboro University",
+  "Edmonds School District",
+  "Edmund Burke School",
+  "Edward Waters University",
+  "Elizabeth City State University",
+  "Elizabeth Public Schools",
+  "Elizabethtown College",
+  "Elmira College",
+  "Elon University",
+  "Embry-Riddle Aeronautical University",
+  "Emerson College",
+  "Emory University",
+  "Ethical Culture Fieldston School (NYC)",
+  "Eugene School District",
+  "Evanston Township High School",
+  "Evansville Vanderburgh School Corp",
+  "Everett Public Schools",
+  "Fairbanks North Star Borough School District",
+  "Fairfax County Public Schools",
+  "Fairfield University",
+  "Fairleigh Dickinson University",
+  "Fayette County Public Schools",
+  "Fayetteville - Cumberland County Schools",
+  "Fayetteville Public Schools",
+  "Fayetteville State University",
+  "Ferris State University",
+  "Fisk University",
+  "Flint Community Schools",
+  "Florida A&M University",
+  "Florida Atlantic University",
+  "Florida Gulf Coast University",
+  "Florida International University",
+  "Florida Memorial University",
+  "Florida State University",
+  "Florida Tech",
+  "Fordham University",
+  "Forsyth County Schools",
+  "Fort Lewis College",
+  "Fort Smith Public Schools",
+  "Fort Valley State University",
+  "Fort Wayne Community Schools",
+  "Francis Marion University",
+  "Franklin & Marshall College",
+  "Fresno State University",
+  "Friends Seminary",
+  "Friends University",
+  "Frostburg State University",
+  "Fulton County Schools",
+  "Furman University",
+  "Galileo Academy",
+  "Gallaudet University",
+  "Geneva College",
+  "George Mason University",
+  "George Washington University",
+  "Georgetown Day School",
+  "Georgetown University",
+  "Georgia Southern University",
+  "Georgia State University",
+  "Georgia Tech",
+  "Gettysburg College",
+  "Gilbert Public Schools",
+  "Glenbrook North High School",
+  "Glenbrook South High School",
+  "Goldey-Beacom College",
+  "Gonzaga University",
+  "Goshen College",
+  "Goucher College",
+  "Governor's Academy",
+  "Grambling State University",
+  "Grand Canyon University",
+  "Grand Rapids Public Schools",
+  "Grand Valley State University",
+  "Granite School District",
+  "Green Bay Area Public Schools",
+  "Greensboro - Guilford County",
+  "Greenville County Schools",
+  "Greenwich Academy",
+  "Grinnell College",
+  "Groton School",
+  "Grove City College",
+  "Guilford County Schools",
+  "Gunn High School",
+  "Gustavus Adolphus College",
+  "Gwinnett County Public Schools",
+  "Hamilton College",
+  "Hamilton County Department of Education",
+  "Hamline University",
+  "Hampden-Sydney College",
+  "Hampton University",
+  "Harding University",
+  "Harris-Stowe State University",
+  "Harrison County Schools",
+  "Hartford Public Schools",
+  "Harvard University",
+  "Harvard-Westlake School (LA)",
+  "Harvey Mudd College",
+  "Hastings College",
+  "Haverford College",
+  "Hawaii Pacific University",
+  "Henrico County Public Schools",
+  "High Point University",
+  "Hillsboro School District",
+  "Hillsborough County Public Schools",
+  "Hinds County School District",
+  "Hinsdale Central High School",
+  "Hobart and William Smith Colleges",
+  "Hollins University",
+  "Holy Cross College",
+  "Honolulu - Hawaii Department of Education (statewide)",
+  "Hopkins Public Schools",
+  "Horace Mann School (NYC)",
+  "Horry County Schools",
+  "Hotchkiss School",
+  "Houston Independent School District",
+  "Howard County Public Schools",
+  "Howard University",
+  "Hunter College High School (NYC)",
+  "Huntsville City Schools",
+  "Huston-Tillotson University",
+  "Idaho State University",
+  "Illinois Institute of Technology",
+  "Illinois State University",
+  "Illinois Wesleyan University",
+  "Immaculata University",
+  "Independence School District",
+  "Indiana State University",
+  "Indiana University of Pennsylvania",
+  "Indiana University–Purdue University Indianapolis",
+  "Indianapolis Public Schools",
+  "International School Bangkok",
+  "International School of Boston",
+  "International School of Geneva",
+  "International School of the Peninsula",
+  "Iona College",
+  "Iowa City Community School District",
+  "Iowa State University",
+  "Ithaca College",
+  "Jackson Public Schools",
+  "Jackson State University",
+  "Jacksonville State University",
+  "James Madison University",
+  "Jarvis Christian University",
+  "Jefferson County Public Schools (Louisville)",
+  "Jefferson County Schools (AL)",
+  "Jefferson County Schools (CO)",
+  "Jefferson Parish Schools",
+  "Jersey City Public Schools",
+  "John Carroll University",
+  "Johns Hopkins University",
+  "Johnson C. Smith University",
+  "Jones College Prep (Chicago)",
+  "Jordan School District",
+  "Juneau School District",
+  "Juniata College",
+  "Kalamazoo College",
+  "Kalamazoo Public Schools",
+  "Kansas City Public Schools",
+  "Kansas State University",
+  "Kean University",
+  "Keene State College",
+  "Kennesaw State University",
+  "Kenosha Unified School District",
+  "Kent School",
+  "Kent School District",
+  "Kenyon College",
+  "King's College",
+  "Knox College",
+  "Knox County Schools",
+  "Knoxville - Knox County Schools",
+  "Kutztown University",
+  "La Salle University",
+  "LaGuardia High School (NYC)",
+  "Lafayette College",
+  "Lake Forest College",
+  "Lake Forest High School",
+  "Lake Washington School District",
+  "Lakeside School (Seattle)",
+  "Lamar University",
+  "Lander University",
+  "Lane Tech College Prep (Chicago)",
+  "Langston University",
+  "Lansing School District",
+  "Las Cruces Public Schools",
+  "Lauderdale County Schools",
+  "Lawrence University",
+  "Le Moyne College",
+  "Lehigh University",
+  "Lewis & Clark College",
+  "Lewis-Clark State College",
+  "Lexington County Schools",
+  "Lexington-Fayette Public Schools",
+  "Lexington-Richland School District",
+  "Liberty University",
+  "Lincoln High School (SF)",
+  "Lincoln Public Schools",
+  "Lincoln University (MO)",
+  "Lincoln University (PA)",
+  "Lindenwood University",
+  "Linfield University",
+  "Lipscomb University",
+  "Little Rock School District",
+  "Livingstone College",
+  "Lock Haven University",
+  "Longwood University",
+  "Loomis Chaffee School",
+  "Loras College",
+  "Los Angeles Unified School District",
+  "Loudoun County Public Schools",
+  "Louisiana State University",
+  "Louisiana Tech University",
+  "Louisville Jefferson County Public Schools",
+  "Lowell High School (SF)",
+  "Lowell Public Schools",
+  "Loyola Marymount University",
+  "Loyola University Chicago",
+  "Loyola University Maryland",
+  "Loyola University New Orleans",
+  "Luther College",
+  "Lycoming College",
+  "Lynbrook High School",
+  "Lyon College",
+  "MIT",
+  "Macalester College",
+  "Madison Metropolitan School District",
+  "Manhattan College",
+  "Maret School",
+  "Marist College",
+  "Marlborough School",
+  "Marquette University",
+  "Marshall University",
+  "Mary Washington University",
+  "Maryville University",
+  "Marywood University",
+  "Matanuska-Susitna Borough School District",
+  "McDaniel College",
+  "McNeese State University",
+  "Medical College of Wisconsin",
+  "Meharry Medical College",
+  "Memphis - Shelby County Schools",
+  "Mercer University",
+  "Merrimack College",
+  "Mesa Public Schools",
+  "Messiah University",
+  "Metro Nashville Public Schools",
+  "Metropolitan State University of Denver",
+  "Miami University (Ohio)",
+  "Miami-Dade County Public Schools",
+  "Michigan State University",
+  "Michigan Technological University",
+  "Middle Tennessee State University",
+  "Middlebury College",
+  "Middlesex School",
+  "Miles College",
+  "Millersville University",
+  "Millsaps College",
+  "Milton Academy",
+  "Milwaukee Public Schools",
+  "Minneapolis Public Schools",
+  "Minnesota State University Mankato",
+  "Misericordia University",
+  "Miss Porter's School",
+  "Mississippi College",
+  "Mississippi State University",
+  "Mississippi Valley State University",
+  "Missouri S&T",
+  "Missouri State University",
+  "Mobile County Public Schools",
+  "Monmouth University",
+  "Monta Vista High School",
+  "Montana State University",
+  "Montclair State University",
+  "Montgomery County Public Schools",
+  "Montgomery County Public Schools (MD)",
+  "Montgomery Public Schools",
+  "Morehead State University",
+  "Morehouse College",
+  "Morgan State University",
+  "Mount Holyoke College",
+  "Muhlenberg College",
+  "Murray State University",
+  "NYU",
+  "Naperville Central High School",
+  "Naperville North High School",
+  "Nashville - Metropolitan Nashville Public Schools",
+  "National Cathedral School",
+  "Nazareth College",
+  "Nebraska Wesleyan University",
+  "Neumann University",
+  "Nevada State College",
+  "New Haven Public Schools",
+  "New Jersey Institute of Technology",
+  "New Mexico State University",
+  "New Mexico Tech",
+  "New Orleans Public Schools (OPSB)",
+  "New Trier Township High School (IL)",
+  "New York City Public Schools",
+  "Newark Public Schools",
+  "Noble and Greenough School",
+  "Norfolk Public Schools",
+  "Norfolk State University",
+  "North Carolina A&T",
+  "North Carolina Central University",
+  "North Carolina State University",
+  "North Dakota State University",
+  "Northeastern University",
+  "Northern Arizona University",
+  "Northern Illinois University",
+  "Northern Kentucky University",
+  "Northern Michigan University",
+  "Northside College Preparatory High School (Chicago)",
+  "Northwestern University",
+  "Norwich University",
+  "Notre Dame University",
+  "Nova Southeastern University",
+  "Oakland University",
+  "Oberlin College",
+  "Occidental College",
+  "Ohio State University",
+  "Ohio University",
+  "Old Dominion University",
+  "Omaha Public Schools",
+  "Orange County Public Schools",
+  "Oregon State University",
+  "Osseo Area Schools",
+  "Ouachita Baptist University",
+  "Pace University",
+  "Pacific Lutheran University",
+  "Pacific University",
+  "Packer Collegiate Institute",
+  "Palm Beach County Schools",
+  "Palo Alto High School",
+  "Paterson Public Schools",
+  "Paul Quinn College",
+  "Pawtucket School Department",
+  "Penn State University",
+  "Peoria Public Schools",
+  "Pepperdine University",
+  "Philadelphia School District",
+  "Philadelphia University",
+  "Phillips Academy Andover",
+  "Phillips Exeter Academy",
+  "Pittsburgh Public Schools",
+  "Pitzer College",
+  "Plymouth State University",
+  "Point Park University",
+  "Poly Prep Country Day School",
+  "Polytechnic School (Pasadena)",
+  "Pomona College",
+  "Portland Public Schools (OR)",
+  "Portland State University",
+  "Portsmouth City Public Schools",
+  "Prairie View A&M University",
+  "Presbyterian College",
+  "Prince George's County Schools",
+  "Prince William County Public Schools",
+  "Princeton University",
+  "Professional Children's School (NYC)",
+  "Providence College",
+  "Providence Public Schools",
+  "Provo City School District",
+  "Pueblo City Schools",
+  "Pulaski County Special School District",
+  "Purdue University",
+  "Quinnipiac University",
+  "Racine Unified School District",
+  "Radford University",
+  "Raleigh - Wake County Public Schools",
+  "Randolph College",
+  "Rankin County School District",
+  "Reading School District",
+  "Reed College",
+  "Regis University",
+  "Rensselaer Polytechnic Institute",
+  "Renton School District",
+  "Rhodes College",
+  "Rice University",
+  "Richland School District",
+  "Richmond Public Schools",
+  "Rider University",
+  "Ripon College",
+  "Riverdale Country School (NYC)",
+  "Roanoke College",
+  "Robbinsdale Area Schools",
+  "Robert Morris University",
+  "Rochester City School District",
+  "Rochester Institute of Technology",
+  "Rockford Public Schools",
+  "Rockhurst University",
+  "Rocky Mountain College",
+  "Roger Williams University",
+  "Rollins College",
+  "Rowan University",
+  "Rutgers University–Camden",
+  "Rutgers University–New Brunswick",
+  "Rutgers University–Newark",
+  "SUNY Albany",
+  "SUNY Binghamton",
+  "SUNY Brockport",
+  "SUNY Buffalo",
+  "SUNY Cortland",
+  "SUNY Fredonia",
+  "SUNY Geneseo",
+  "SUNY New Paltz",
+  "SUNY Old Westbury",
+  "SUNY Oneonta",
+  "SUNY Oswego",
+  "SUNY Plattsburgh",
+  "SUNY Potsdam",
+  "SUNY Purchase",
+  "SUNY Stony Brook",
+  "Sacramento State University",
+  "Sacred Heart University",
+  "Saint Augustine's University",
+  "Saint Joseph's University",
+  "Saint Louis Public Schools",
+  "Saint Louis University",
+  "Saint Michael's College",
+  "Saint Paul Public Schools",
+  "Saint Peter's University",
+  "Salem-Keizer School District",
+  "Salisbury University",
+  "Salt Lake City School District",
+  "Salve Regina University",
+  "Sam Houston State University",
+  "Samford University",
+  "San Diego State University",
+  "San Francisco State University",
+  "San Jose State University",
+  "San Marino High School",
+  "Santa Clara University",
+  "Santa Fe Public Schools",
+  "Savannah State University",
+  "Scottsdale Unified School District",
+  "Scranton School District",
+  "Scripps College",
+  "Seattle Pacific University",
+  "Seattle Prep",
+  "Seattle Public Schools",
+  "Seattle University",
+  "Selma University",
+  "Seton Hall University",
+  "Sewanee: The University of the South",
+  "Shaw University",
+  "Shelby County Schools (Memphis)",
+  "Shepherd University",
+  "Sidwell Friends School (DC)",
+  "Siena College",
+  "Simmons University",
+  "Singapore American School",
+  "Sioux City Community School District",
+  "Skidmore College",
+  "Slippery Rock University",
+  "Smith College",
+  "Sonoma State University",
+  "South Dakota State University",
+  "Southeastern Louisiana University",
+  "Southern Illinois University",
+  "Southern Methodist University",
+  "Southern University",
+  "Southern Utah University",
+  "Spelman College",
+  "Spence School (NYC)",
+  "Spokane Public Schools",
+  "Springdale School District",
+  "Springfield College",
+  "Springfield Public Schools",
+  "Springfield Public Schools (IL)",
+  "Springfield Public Schools (MO)",
+  "St. Albans School",
+  "St. Ambrose University",
+  "St. Ann's School (Brooklyn)",
+  "St. Cloud State University",
+  "St. John's College",
+  "St. Lawrence University",
+  "St. Olaf College",
+  "St. Paul's School",
+  "St. Tammany Parish Schools",
+  "Stamford Public Schools",
+  "Stanford University",
+  "Staten Island Technical High School",
+  "Stephen F. Austin State University",
+  "Stetson University",
+  "Stevens Institute of Technology",
+  "Stillman College",
+  "Stonehill College",
+  "Stuyvesant High School (NYC)",
+  "Suffolk University",
+  "Susquehanna University",
+  "Swarthmore College",
+  "Sweet Briar College",
+  "Syracuse City School District",
+  "Syracuse University",
+  "Tabor Academy",
+  "Tacoma School District",
+  "Taft School",
+  "Talladega College",
+  "Tempe Union High School District",
+  "Temple City High School",
+  "Temple University",
+  "Tennessee State University",
+  "Tennessee Tech University",
+  "Texas A&M University",
+  "Texas Christian University",
+  "Texas Southern University",
+  "Texas State University",
+  "Texas Tech University",
+  "Texas Woman's University",
+  "Thayer Academy",
+  "The American School in Japan (ASIJ)",
+  "The Citadel",
+  "The College of New Jersey",
+  "The New School",
+  "Thomas Jefferson High School for Science & Technology (VA)",
+  "Thomas Wootton High School",
+  "Toledo Public Schools",
+  "Towson University",
+  "Transylvania University",
+  "Trenton Public Schools",
+  "Trinity College",
+  "Trinity School (NYC)",
+  "Trinity Washington University",
+  "Troy University",
+  "Truman State University",
+  "Tucson Unified School District",
+  "Tufts University",
+  "Tulane University",
+  "Tuscaloosa City Schools",
+  "Tuskegee University",
+  "UNC Charlotte",
+  "UNC Greensboro",
+  "Union College",
+  "United Nations International School (NYC)",
+  "University High School (SF)",
+  "University of Alabama",
+  "University of Alabama at Birmingham",
+  "University of Alabama in Huntsville",
+  "University of Alaska Anchorage",
+  "University of Alaska Fairbanks",
+  "University of Arizona",
+  "University of Arkansas",
+  "University of Baltimore",
+  "University of California, Berkeley",
+  "University of California, Davis",
+  "University of California, Irvine",
+  "University of California, Los Angeles",
+  "University of California, Merced",
+  "University of California, Riverside",
+  "University of California, San Diego",
+  "University of California, Santa Barbara",
+  "University of California, Santa Cruz",
+  "University of Central Arkansas",
+  "University of Central Florida",
+  "University of Chicago",
+  "University of Cincinnati",
+  "University of Colorado Boulder",
+  "University of Connecticut",
+  "University of Dayton",
+  "University of Delaware",
+  "University of Denver",
+  "University of Florida",
+  "University of Georgia",
+  "University of Hartford",
+  "University of Hawaii",
+  "University of Houston",
+  "University of Idaho",
+  "University of Illinois Chicago",
+  "University of Illinois Urbana-Champaign",
+  "University of Indiana",
+  "University of Iowa",
+  "University of Kansas",
+  "University of Kentucky",
+  "University of Louisiana at Lafayette",
+  "University of Louisiana at Monroe",
+  "University of Louisville",
+  "University of Maine",
+  "University of Maryland",
+  "University of Maryland Baltimore County",
+  "University of Massachusetts Amherst",
+  "University of Massachusetts Boston",
+  "University of Memphis",
+  "University of Miami",
+  "University of Michigan",
+  "University of Michigan-Dearborn",
+  "University of Minnesota",
+  "University of Mississippi",
+  "University of Missouri",
+  "University of Montana",
+  "University of Nebraska",
+  "University of Nebraska Omaha",
+  "University of Nevada Las Vegas",
+  "University of Nevada Reno",
+  "University of New England",
+  "University of New Hampshire",
+  "University of New Mexico",
+  "University of New Orleans",
+  "University of North Carolina at Chapel Hill",
+  "University of North Dakota",
+  "University of North Florida",
+  "University of North Texas",
+  "University of Northern Colorado",
+  "University of Notre Dame",
+  "University of Oregon",
+  "University of Pennsylvania",
+  "University of Pittsburgh",
+  "University of Portland",
+  "University of Rhode Island",
+  "University of Rochester",
+  "University of San Diego",
+  "University of San Francisco",
+  "University of Scranton",
+  "University of South Carolina",
+  "University of South Dakota",
+  "University of South Florida",
+  "University of Southern Mississippi",
+  "University of St. Thomas",
+  "University of Tennessee",
+  "University of Texas at Arlington",
+  "University of Texas at Austin",
+  "University of Texas at Dallas",
+  "University of Texas at El Paso",
+  "University of Texas at San Antonio",
+  "University of Utah",
+  "University of Vermont",
+  "University of Virginia",
+  "University of Washington",
+  "University of Wisconsin-Madison",
+  "University of Wisconsin-Milwaukee",
+  "University of Wyoming",
+  "University of the Sciences",
+  "Ursinus College",
+  "Utah State University",
+  "Utah Valley University",
+  "Utica City School District",
+  "Utica Community Schools",
+  "Valdosta State University",
+  "Valley Forge Military College",
+  "Valparaiso University",
+  "Vanderbilt University",
+  "Vassar College",
+  "Viewpoint School",
+  "Villanova University",
+  "Virginia Beach City Public Schools",
+  "Virginia Commonwealth University",
+  "Virginia Military Institute",
+  "Virginia State University",
+  "Virginia Tech",
+  "Virginia Union University",
+  "Wabash College",
+  "Wake County Public Schools",
+  "Wake Forest University",
+  "Walt Whitman High School (MD)",
+  "Walter Johnson High School (MD)",
+  "Walter Payton College Prep (Chicago)",
+  "Warren Consolidated Schools",
+  "Washburn University",
+  "Washington & Jefferson College",
+  "Washington International School",
+  "Washington State University",
+  "Washington University in St. Louis",
+  "Washington and Lee University",
+  "Waukegan Community Unit School District",
+  "Wayne State University",
+  "Weber State University",
+  "Wellesley College",
+  "Wesleyan University",
+  "West Chester University",
+  "West Liberty University",
+  "West Virginia University",
+  "West Virginia University Institute of Technology",
+  "Western Carolina University",
+  "Western Kentucky University",
+  "Western Michigan University",
+  "Western Washington University",
+  "Westminster College (MO)",
+  "Westminster College (PA)",
+  "Westminster College (UT)",
+  "Westover School",
+  "Westridge School",
+  "Wheaton College (IL)",
+  "Whitman College",
+  "Whitney Young Magnet High School (Chicago)",
+  "Whittier College",
+  "Whitworth University",
+  "Wichita State University",
+  "Widener University",
+  "Wiley College",
+  "Wilkes University",
+  "Willamette University",
+  "William & Mary",
+  "William Paterson University",
+  "Williams College",
+  "Winston-Salem State University",
+  "Winston-Salem/Forsyth County Schools",
+  "Winthrop University",
+  "Wisconsin Lutheran College",
+  "Wittenberg University",
+  "Wofford College",
+  "Woodbridge Township Schools",
+  "Worcester Polytechnic Institute",
+  "Worcester Public Schools",
+  "Wright State University",
+  "Xavier University",
+  "Xavier University of Louisiana",
+  "Yale University",
+  "Yonkers Public Schools",
+  "Youngstown City Schools",
+];
+
+const INDIA_INSTITUTIONS = [
+  "AIIMS Bhopal",
+  "AIIMS Bhubaneswar",
+  "AIIMS Delhi",
+  "AIIMS Gorakhpur",
+  "AIIMS Jodhpur",
+  "AIIMS Mumbai",
+  "AIIMS Nagpur",
+  "AIIMS Patna",
+  "AIIMS Raipur",
+  "AIIMS Rishikesh",
+  "Acharya Nagarjuna University",
+  "Acharya Narendra Dev College",
+  "Air Force Bal Bharati School",
+  "Air Force School",
+  "Ajmer Military School",
+  "Alagappa University",
+  "Aligarh Muslim University (AMU)",
+  "Allahabad University",
+  "Allen Integrated School",
+  "Ambedkar University Delhi",
+  "Amity International School Noida",
+  "Amity International School Saket",
+  "Amity University",
+  "Amity University Haryana",
+  "Amrita School of Medicine",
+  "Amrita Vishwa Vidyapeetham",
+  "Andhra University",
+  "Anna University",
+  "Apeejay School",
+  "Army Public School (Dhaula Kuan)",
+  "Army Public School Pune",
+  "Arya Vidya Mandir",
+  "Ashoka University",
+  "Assam University",
+  "Atma Ram Sanatan Dharma College",
+  "Aundh Vidyaniketan",
+  "Azim Premji University",
+  "BHU Institute of Medical Sciences",
+  "BITS Goa",
+  "BITS Hyderabad",
+  "BITS Pilani",
+  "BITS Pilani (main campus)",
+  "BJMC Ahmedabad",
+  "BML Munjal University",
+  "Bal Bharati Public School",
+  "Banaras Hindu University (BHU)",
+  "Banasthali Vidyapith",
+  "Bennett University",
+  "Berhampur University",
+  "Bethune College",
+  "Bharathiar University",
+  "Bharathidasan University",
+  "Bharatiya Vidya Bhavan",
+  "Bhavans Adarsha Vidyalaya",
+  "Bhavans Vidya Mandir Ernakulam",
+  "Bhim Rao Ambedkar College",
+  "Birla High School Kolkata",
+  "Birla Institute of Technology Mesra",
+  "Birla Public School Pilani",
+  "Bishop Cotton Boys' School Bangalore",
+  "Bishop Cotton Girls' School Bangalore",
+  "Bombay Scottish School",
+  "Bombay University",
+  "Breeks Memorial School Ooty",
+  "Brihan Maharashtra College",
+  "Brihan Maharashtra College of Commerce",
+  "CEG (College of Engineering, Guindy)",
+  "CHIREC International School Hyderabad",
+  "CMC Vellore",
+  "CT University",
+  "Calcutta International School",
+  "Calcutta University",
+  "Campion School Mumbai",
+  "Canadian International School Bangalore",
+  "Cathedral and John Connon School",
+  "Central University of Andhra Pradesh",
+  "Central University of Gujarat",
+  "Central University of Haryana",
+  "Central University of Himachal Pradesh",
+  "Central University of Jammu",
+  "Central University of Jharkhand",
+  "Central University of Karnataka",
+  "Central University of Kashmir",
+  "Central University of Kerala",
+  "Central University of Odisha",
+  "Central University of Punjab",
+  "Central University of Rajasthan",
+  "Central University of South Bihar",
+  "Central University of Tamil Nadu",
+  "Centurion University",
+  "Chandigarh Group of Colleges",
+  "Chandigarh University",
+  "Chettinad Vidyashram",
+  "Chitkara University",
+  "Coimbatore Institute of Technology",
+  "College of Agriculture Pune",
+  "College of Engineering Pune (COEP)",
+  "Cotton University",
+  "DAIICT Gandhinagar",
+  "DAV Public School Chennai",
+  "DAV University",
+  "DBSKKV Dapoli",
+  "DIT University",
+  "DPS Ruby Park Kolkata",
+  "DPSG Palam Vihar",
+  "DPSG Sector 45 Gurgaon",
+  "DSNLU Vishakhapatnam",
+  "DY Patil International School",
+  "Daulat Ram College",
+  "Deccan College",
+  "Deens Academy",
+  "Delhi Public School (DPS) - R.K. Puram",
+  "Delhi Public School - Ahmedabad",
+  "Delhi Public School - Bangalore North",
+  "Delhi Public School - Bangalore South",
+  "Delhi Public School - Bhopal",
+  "Delhi Public School - Bokaro",
+  "Delhi Public School - Chennai",
+  "Delhi Public School - Dwarka",
+  "Delhi Public School - Gurgaon",
+  "Delhi Public School - Hyderabad",
+  "Delhi Public School - Indore",
+  "Delhi Public School - Jamshedpur",
+  "Delhi Public School - Kolkata",
+  "Delhi Public School - Mathura Road",
+  "Delhi Public School - Noida",
+  "Delhi Public School - Patna",
+  "Delhi Public School - Pune",
+  "Delhi Public School - Rohini",
+  "Delhi Public School - Surat",
+  "Delhi Public School - Vadodara",
+  "Delhi Public School - Vasant Kunj",
+  "Delhi Technological University",
+  "Delhi University (North Campus colleges)",
+  "Deshbandhu College",
+  "Dhirubhai Ambani International School",
+  "Dibrugarh University",
+  "Don Bosco College of Engineering",
+  "Don Bosco School (Park Circus)",
+  "Dr. B.R. Ambedkar University",
+  "Dr. MGR Educational and Research Institute",
+  "ESI-PGIMSR",
+  "Ecole Mondiale World School Mumbai",
+  "Eklavya Model Residential School",
+  "Ekya School",
+  "English & Foreign Languages University",
+  "Ethiraj College",
+  "EuroSchool Airoli",
+  "EuroSchool Chembur",
+  "FIITJEE Integrated School",
+  "FLAME University",
+  "Fergusson College",
+  "Fergusson College Pune",
+  "French Embassy School Delhi",
+  "G.D. Goenka Public School",
+  "G.L. Bajaj Institute",
+  "GCS Medical College",
+  "GEMS Academy Kolkata",
+  "GITAM University",
+  "GNLU Gandhinagar",
+  "Galgotias University",
+  "Gargi College",
+  "Garware College",
+  "Gauhati University",
+  "German Embassy School Delhi",
+  "Gitanjali Devshala",
+  "Glendale Academy Hyderabad",
+  "Global Indian International School",
+  "Goa University",
+  "Gokhale Memorial Girls College",
+  "Good Shepherd International School Ooty",
+  "Grant Medical College",
+  "Graphic Era University",
+  "Greenlawns High School",
+  "Guru Nanak College Mumbai",
+  "Guru Nanak Dev University",
+  "Guru Nanak Fifth Centenary School Mussoorie",
+  "HNB Garhwal University",
+  "HNLU Raipur",
+  "HR College of Commerce and Economics",
+  "Hansraj College",
+  "Heritage Institute of Technology",
+  "Heritage Xperiential Learning School",
+  "Himachal Pradesh University",
+  "Hindu College Delhi",
+  "Hindustan University",
+  "Holy Name High School",
+  "Hutchings High School",
+  "Hyderabad Central University",
+  "Hyderabad Public School Begumpet",
+  "Hyderabad Public School Ramanthapur",
+  "ICFAI University Hyderabad",
+  "IIEST Shibpur",
+  "IIIT Allahabad",
+  "IIIT Bangalore",
+  "IIIT Bhopal",
+  "IIIT Delhi",
+  "IIIT Guwahati",
+  "IIIT Hyderabad",
+  "IIIT Kancheepuram",
+  "IIIT Kota",
+  "IIIT Lucknow",
+  "IIIT Manipur",
+  "IIIT Nagpur",
+  "IIIT Pune",
+  "IIIT Ranchi",
+  "IIIT Sri City",
+  "IIIT Tiruchirappalli",
+  "IIIT Vadodara",
+  "IIM Ahmedabad",
+  "IIM Amritsar",
+  "IIM Bangalore",
+  "IIM Bodh Gaya",
+  "IIM Calcutta",
+  "IIM Indore",
+  "IIM Jammu",
+  "IIM Kashipur",
+  "IIM Kozhikode",
+  "IIM Lucknow",
+  "IIM Mumbai",
+  "IIM Nagpur",
+  "IIM Raipur",
+  "IIM Ranchi",
+  "IIM Rohtak",
+  "IIM Sambalpur",
+  "IIM Shillong",
+  "IIM Sirmaur",
+  "IIM Trichy",
+  "IIM Udaipur",
+  "IIM Visakhapatnam",
+  "IISER Berhampur",
+  "IISER Bhopal",
+  "IISER Kolkata",
+  "IISER Mohali",
+  "IISER Nagpur",
+  "IISER Pune",
+  "IISER Thiruvananthapuram",
+  "IISER Tirupati",
+  "IISc Bangalore",
+  "IIT Bhilai",
+  "IIT Bhubaneswar",
+  "IIT Bombay",
+  "IIT Delhi",
+  "IIT Dhanbad (ISM)",
+  "IIT Dharwad",
+  "IIT Gandhinagar",
+  "IIT Goa",
+  "IIT Guwahati",
+  "IIT Hyderabad",
+  "IIT Indore",
+  "IIT Jammu",
+  "IIT Jodhpur",
+  "IIT Kanpur",
+  "IIT Kharagpur",
+  "IIT Madras",
+  "IIT Mandi",
+  "IIT Palakkad",
+  "IIT Patna",
+  "IIT Roorkee",
+  "IIT Ropar",
+  "IIT Tirupati",
+  "IIT Varanasi (BHU)",
+  "IK Gujral Punjab Technical University",
+  "IP University (Guru Gobind Singh Indraprastha University)",
+  "Indira Gandhi National Open University (IGNOU)",
+  "Indraprastha College for Women",
+  "Indus International School Bangalore",
+  "Inventure Academy",
+  "JIPMER Puducherry",
+  "JNMC Aligarh",
+  "Jadavpur University",
+  "Jai Hind College",
+  "Jai Narain Vyas University",
+  "Jamia Hamdard",
+  "Jamia Millia Islamia",
+  "Jamnabai Narsee School",
+  "Jawahar Navodaya Vidyalaya (generic)",
+  "Jawaharlal Nehru Medical College",
+  "Jawaharlal Nehru Technological University",
+  "Jawaharlal Nehru University (JNU)",
+  "Jaypee Institute of Information Technology",
+  "Jaypee University of Information Technology",
+  "Jesus and Mary College",
+  "Jesus and Mary School",
+  "Jnana Sweekar Public School",
+  "K.J. Somaiya College",
+  "KC College",
+  "KIIT University",
+  "KMC Manipal",
+  "Kalindi College",
+  "Karunya University",
+  "Kasturba Gandhi Balika Vidyalaya",
+  "Kasturba Medical College",
+  "Kaziranga University",
+  "Kelkar College",
+  "Kendriya Vidyalaya (KV) - IIT Delhi",
+  "Kendriya Vidyalaya - Andrews Ganj",
+  "Kendriya Vidyalaya - Bangalore HQ",
+  "Kendriya Vidyalaya - Chennai",
+  "Kendriya Vidyalaya - Ernakulam",
+  "Kendriya Vidyalaya - Hebbal",
+  "Kendriya Vidyalaya - Hyderabad",
+  "Kendriya Vidyalaya - JNU",
+  "Kendriya Vidyalaya - Kanjikode",
+  "Kendriya Vidyalaya - Kolkata",
+  "Kendriya Vidyalaya - Malleswaram",
+  "Kendriya Vidyalaya - Mumbai",
+  "Kendriya Vidyalaya - Pusa",
+  "Kendriya Vidyalaya - Sector 10 Dwarka",
+  "Kendriya Vidyalaya - Tambaram",
+  "Kendriya Vidyalaya Hebbal",
+  "Kendriya Vidyalaya IISc",
+  "Kendriya Vidyalaya Pattom",
+  "Keshav Mahavidyalaya",
+  "King George's Medical University",
+  "Kirori Mal College",
+  "Kolhan University",
+  "Krea University",
+  "Kumar Bhaskar Varma Sanskrit and Ancient Studies University",
+  "Kumaun University",
+  "Kurukshetra University",
+  "LTMG Medical College",
+  "La Martiniere for Boys (Kolkata)",
+  "La Martiniere for Girls (Kolkata)",
+  "Lady Brabourne College",
+  "Lady Hardinge Medical College",
+  "Lady Shri Ram College",
+  "Lakshmipat Singhania Academy",
+  "Lawrence School Lovedale",
+  "Lilavatibai Podar High School",
+  "Lok Madhur Secondary School",
+  "Loreto College Kolkata",
+  "Loreto Convent Entally",
+  "Lotus Valley International School",
+  "Lovely Professional University",
+  "Loyola College Chennai",
+  "Lucknow University",
+  "MDS University Ajmer",
+  "MDU Rohtak",
+  "MES Abasaheb Garware College",
+  "MGM Medical College",
+  "MIT (Madras Institute of Technology)",
+  "MIT Pune (Maharashtra Institute of Technology)",
+  "MLBD Evening College",
+  "MPKV Rahuri",
+  "Madras Christian College",
+  "Madras University",
+  "Madurai Kamaraj University",
+  "Mahadevi Birla World Academy",
+  "Maharaja Sawai Man Singh Vidyalaya",
+  "Maharshi Dayanand University",
+  "Mahindra United World College of India",
+  "Manav Rachna University",
+  "Maneckji Cooper School",
+  "Manipal University",
+  "Manipur University",
+  "Manonmaniam Sundaranar University",
+  "Mata Sundri College",
+  "Maulana Azad Medical College",
+  "Maulana Azad National Urdu University",
+  "Mayo College Ajmer",
+  "Mayo Girls College Ajmer",
+  "Meridian School Hyderabad",
+  "Miranda House",
+  "Mithibai College",
+  "Mizoram University",
+  "Modern School Barakhamba Road",
+  "Modern School Vasant Vihar",
+  "Mother Teresa Women's University",
+  "Moti Lal Nehru College",
+  "Mumbai University",
+  "Mumbai University affiliated colleges",
+  "Mysore University",
+  "NALSAR Hyderabad",
+  "NERIST",
+  "NHL Medical College",
+  "NHL Municipal Medical College",
+  "NIT Agartala",
+  "NIT Allahabad",
+  "NIT Andhra Pradesh",
+  "NIT Arunachal Pradesh",
+  "NIT Bhopal",
+  "NIT Calicut",
+  "NIT Delhi",
+  "NIT Durgapur",
+  "NIT Goa",
+  "NIT Hamirpur",
+  "NIT Jaipur",
+  "NIT Jalandhar",
+  "NIT Kurukshetra",
+  "NIT Manipur",
+  "NIT Meghalaya",
+  "NIT Mizoram",
+  "NIT Nagpur",
+  "NIT Patna",
+  "NIT Puducherry",
+  "NIT Raipur",
+  "NIT Rourkela",
+  "NIT Sikkim",
+  "NIT Silchar",
+  "NIT Srinagar",
+  "NIT Surathkal",
+  "NIT Trichy",
+  "NIT Uttarakhand",
+  "NIT Warangal",
+  "NLIU Bhopal",
+  "NLU Assam",
+  "NLU Bangalore",
+  "NLU Delhi",
+  "NLU Jodhpur",
+  "NMIMS Mumbai",
+  "NSUT (Netaji Subhas University of Technology)",
+  "NUJS Kolkata",
+  "NUSRL Ranchi",
+  "Nagaland University",
+  "Nagpur University",
+  "Narayana Olympiad School",
+  "Narayana e-Techno School",
+  "Narsee Monjee College",
+  "Narsee Monjee Institute of Management",
+  "Nasr School Hyderabad",
+  "National Public School (NPS) HSR Layout",
+  "National Public School (NPS) Koramangala",
+  "National Public School (NPS) Rajajinagar",
+  "National Public School (NPS) Yeshwanthpur",
+  "Neev Academy",
+  "Nilamber-Pitamber University",
+  "Nirma University",
+  "Nirmala Girls High School",
+  "North Orissa University",
+  "Nowrosjee Wadia College",
+  "O.P. Jindal Global University",
+  "Oak Grove School Mussoorie",
+  "Oakridge International School Hyderabad",
+  "Oberoi International School",
+  "Oberoi International School Mumbai",
+  "Orchids The International School",
+  "Osmania University",
+  "PDKV Akola",
+  "PDPU Gandhinagar",
+  "PGDAV College",
+  "PICT Pune",
+  "PSBB Millennium School",
+  "PSG College of Technology",
+  "Padma Seshadri Bala Bhavan Chennai",
+  "Padre Conceicao College of Engineering",
+  "Panimalar Engineering College",
+  "Pathways School Noida",
+  "Pathways World School Gurgaon",
+  "Patna University",
+  "Pawar Public School",
+  "Periyar University",
+  "Phoenix Greens School",
+  "Pillai College",
+  "Plaksha University",
+  "Podar International School Mumbai",
+  "Podar World School Mumbai",
+  "Pondicherry University",
+  "Presentation Convent School Delhi",
+  "Presidency College Chennai",
+  "Presidency School Bangalore",
+  "Presidency University Kolkata",
+  "Pune University",
+  "Punjabi University",
+  "R.A. Podar College",
+  "RGNUL Patiala",
+  "RISHIHOOD University",
+  "RMLNLU Lucknow",
+  "Rajagiri Public School",
+  "Rajalakshmi Engineering College",
+  "Rajasthan University of Health Sciences",
+  "Rajdhani College",
+  "Rajiv Gandhi National University of Law",
+  "Ram Lal Anand College",
+  "Ramakrishna Mission Vivekananda Educational and Research Institute",
+  "Ramjas College",
+  "Ranchi University",
+  "Rashtriya Military School Ajmer",
+  "Rashtriya Military School Bangalore",
+  "Rashtriya Military School Belgaum",
+  "Rashtriya Military School Chail",
+  "Rashtriya Military School Dholpur",
+  "Ravenshaw University",
+  "Resonance Coaching School",
+  "Royal Global University",
+  "Ruia College",
+  "Ruparel College",
+  "Ryan International School",
+  "Ryan International School Bangalore",
+  "Ryan International School Mumbai",
+  "SMIT Sikkim",
+  "SOA University",
+  "SP College",
+  "SP Jain",
+  "SRM Medical College",
+  "SRM University",
+  "SRM University (Kattankulathur)",
+  "SSN College of Engineering",
+  "SVNIRTAR",
+  "Safdarjung Hospital",
+  "Sainik School Chittorgarh",
+  "Sainik School Kunjpura",
+  "Sambalpur University",
+  "Sanskriti School Delhi",
+  "Sarvodaya Vidyalaya",
+  "Sathyabama University",
+  "Satyawati College",
+  "Saveetha University",
+  "Savitribai Phule Pune University",
+  "Scindia School Gwalior",
+  "Scottish Church College",
+  "Seth GS Medical College",
+  "Sharda University",
+  "Shiv Nadar University",
+  "Shivaji College",
+  "Shyam Lal College",
+  "Siddharth College",
+  "Sido Kanhu Murmu University",
+  "Sikkim Manipal University",
+  "Sikkim University",
+  "Silver Oaks School Hyderabad",
+  "Singapore International School Mumbai",
+  "Somaiya Vidyavihar University",
+  "Sophia College for Women",
+  "South Asian University",
+  "South Point High School Kolkata",
+  "Springdales School",
+  "Sri Chaitanya Techno School",
+  "Sri Ramachandra Institute",
+  "Sri Ramachandra University",
+  "Sri Venkateshwar International School",
+  "Sri Venkateswara College",
+  "Sri Venkateswara College Delhi",
+  "Sri Venkateswara University",
+  "St. Anne's High School",
+  "St. Anthony's Girls High School",
+  "St. Columba's High School Mumbai",
+  "St. Columba's School Delhi",
+  "St. George's College Mussoorie",
+  "St. James' School Kolkata",
+  "St. John's Medical College",
+  "St. Joseph's Boys High School Bangalore",
+  "St. Joseph's Girls High School Bangalore",
+  "St. Mary's School Delhi",
+  "St. Mary's School Mumbai",
+  "St. Stephen's College Delhi",
+  "St. Teresa's Girls High School",
+  "St. Thomas School",
+  "St. Vincent's High School Pune",
+  "St. Xavier's College Kolkata",
+  "St. Xavier's College Mumbai",
+  "St. Xavier's Collegiate School",
+  "St. Xavier's High School Mumbai",
+  "Stella Maris College",
+  "Symbiosis Institute of Technology",
+  "Symbiosis International University",
+  "Symbiosis School",
+  "TIFR Mumbai",
+  "TNOU",
+  "Tagore International School",
+  "Tamil Nadu Open University",
+  "Techno India University",
+  "Tezpur University",
+  "Thapar Institute of Engineering",
+  "Thapar University",
+  "The American Embassy School Delhi",
+  "The Bishop's School Pune",
+  "The British School New Delhi",
+  "The Doon School Dehradun",
+  "The Future Foundation School",
+  "The International School Bangalore (TISB)",
+  "The Mother's International School",
+  "The Shri Ram School Aravali",
+  "The Shri Ram School Moulsari",
+  "Tripura University",
+  "University of Delhi",
+  "University of Hyderabad",
+  "University of Manipur",
+  "University of Rajasthan",
+  "University of Science and Technology Meghalaya",
+  "Utkal University",
+  "Utpal Shanghvi Global School",
+  "Uttarakhand Technical University",
+  "VG Vaze College",
+  "VIT Chennai",
+  "VIT Vellore",
+  "VNMKV Parbhani",
+  "Vasant Valley School",
+  "Vasant Valley School Delhi",
+  "Vel Tech University",
+  "Velammal Matriculation School",
+  "Vellore Institute of Technology",
+  "Venkateswara College",
+  "Vibgyor High School Bangalore",
+  "Vibgyor High School Mumbai",
+  "Vibrant Academy School",
+  "Vidya Mandir School Chennai",
+  "Vidyamandir Classes School",
+  "Vidyashilp Academy",
+  "Vijaya Primary School",
+  "Vikhe Patil Memorial School",
+  "Vinoba Bhave University",
+  "Wadia College",
+  "Welham Boys' School Dehradun",
+  "Welham Girls' School Dehradun",
+  "Wilson College",
+  "Women's Christian College Chennai",
+  "Woodstock School Mussoorie",
+  "Wynberg Allen School Mussoorie",
+  "Zakir Husain Delhi College",
+];
+
+const ALL_INSTITUTIONS = [...new Set([...US_INSTITUTIONS, ...INDIA_INSTITUTIONS])].sort();
+
+function teGetInstitutionList(country) {
+  if (country === 'United States') return US_INSTITUTIONS;
+  if (country === 'India') return INDIA_INSTITUTIONS;
+  return ALL_INSTITUTIONS;
+}
+
+function teUpdateInstDatalist(datalistId, country) {
+  const dl = document.getElementById(datalistId);
+  if (!dl) return;
+  const list = teGetInstitutionList(country);
+  dl.innerHTML = list.map(i => `<option value="${i}">`).join('');
 }
 
 </script>
